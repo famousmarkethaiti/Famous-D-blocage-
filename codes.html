@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Catalogue informatif des codes de diagnostic smartphone Samsung, Xiaomi, Tecno, Infinix et Android. Disponibilité variable selon modèle.">
+  <title>Catalogue des codes smartphones | Famous Déblocage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .catalog-hero{padding:62px 0 35px}.catalog-hero h1{font:700 clamp(38px,5vw,58px)/1.08 "Space Grotesk";letter-spacing:-.05em;margin:18px 0}.catalog-hero h1 span{color:#4778e3}.catalog-hero p{color:#737b86;max-width:720px}
+    .catalog-warning{padding:17px 20px;background:#fff8e8;border:1px solid #f2e2b8;border-radius:12px;color:#765d26;font-size:12px;margin:25px 0 30px}
+    .catalog-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}.catalog-controls .search-box{flex:1;min-width:230px}.filter-select{padding:14px 16px;border:1px solid #e5e8ed;border-radius:10px;background:white;font:13px "DM Sans";color:#4e5662}
+    .code-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:75px}.code-card{border:1px solid #e8ecf1;border-radius:13px;padding:21px}.code-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}.code-brand{font-size:9px;letter-spacing:.13em;font-weight:700;color:#7b8490}.code-type{font-size:9px;background:#edf2ff;color:#4778e3;padding:5px 8px;border-radius:30px}.code-card h3{font:600 17px "Space Grotesk";margin:13px 0 7px}.code-card p{font-size:12px;color:#737b86;margin:0 0 15px}.code-copy-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f6f8fb;border-radius:8px;padding:10px 12px}.code-copy-row code{font:600 13px monospace;overflow-wrap:anywhere}.copy-btn{border:0;background:#15171b;color:white;border-radius:7px;padding:8px 10px;font:600 10px "DM Sans";cursor:pointer}.copy-btn:hover{background:#4778e3}.catalog-source{font-size:11px;color:#7c8490;margin:0 0 65px;line-height:1.8}.catalog-source a{color:#4778e3;text-decoration:underline}
+    @media(max-width:650px){.code-grid{grid-template-columns:1fr}.catalog-hero{padding-top:45px}.code-card{padding:17px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Famous Déblocage, accueil"><span class="brand-mark">F<span>D</span></span><span>FAMOUS <b>DÉBLOCAGE</b></span></a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="navigation">
+      <a href="index.html#guides">Tutoriels</a>
+      <a href="applications.html">Applications</a>
+      <a href="codes.html">Codes secrets</a>
+      <a href="index.html#solutions">Solutions</a>
+      <a href="index.html#apropos">À propos</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-cta" href="index.html#guides">Explorer les guides <span>↗</span></a>
+    </nav>
+  </header>
+  <main class="section-wrap">
+    <section class="catalog-hero">
+      <div class="eyebrow"><span class="pulse"></span> CATALOGUE • DIAGNOSTIC MOBILE</div>
+      <h1>Codes secrets <span>smartphones.</span></h1>
+      <p>Un répertoire de codes couramment documentés pour afficher des informations ou lancer des tests matériels. Cherchez par marque, code ou fonction.</p>
+      <div class="catalog-warning"><b>Prudence :</b> les codes varient selon le modèle, la région, l'application Téléphone et la version Android. Certains menus sont réservés au diagnostic technique. N'appliquez pas de réglages inconnus et ne partagez pas votre IMEI publiquement. Ce catalogue ne fournit pas de codes de contournement de verrouillage antivol, FRP ou iCloud.</div>
+    </section>
+    <div class="catalog-controls">
+      <label class="search-box"><span>⌕</span><input id="codeSearch" type="search" placeholder="Chercher un code, une marque ou une fonction…" aria-label="Rechercher un code"></label>
+      <select class="filter-select" id="brandFilter" aria-label="Filtrer par marque"><option value="all">Toutes les marques</option><option value="Samsung">Samsung</option><option value="Xiaomi">Xiaomi / Redmi / POCO</option><option value="Android">Android général</option><option value="Tecno / Infinix / itel">Tecno / Infinix / itel</option></select>
+      <span class="result-count" id="codeCount">9 codes</span>
+    </div>
+    <section class="code-grid" id="codeGrid">
+      <article class="code-card" data-brand="Android" data-tags="imei identité numéro série identification">
+        <div class="code-meta"><span class="code-brand">ANDROID • PLUSIEURS MARQUES</span><span class="code-type">Information</span></div><h3>Afficher IMEI / identité appareil</h3><p>Affiche l'IMEI sur de nombreux téléphones. Ne publiez pas ce numéro en ligne.</p><div class="code-copy-row"><code>*#06#</code><button class="copy-btn" data-code="*#06#">Copier</button></div>
+      </article>
+      <article class="code-card" data-brand="Samsung" data-tags="samsung test matériel écran tactile haut parleur caméra diagnostic">
+        <div class="code-meta"><span class="code-brand">SAMSUNG • GALAXY</span><span class="code-type">Diagnostic</span></div><h3>Menu de tests matériels</h3><p>Peut ouvrir une grille de tests écran, son, vibration, caméra et capteurs sur certains Galaxy.</p><div class="code-copy-row"><code>*#0*#</code><button class="copy-btn" data-code="*#0*#">Copier</button></div>
+      </article>
+      <article class="code-card" data-brand="Samsung" data-tags="samsung firmware logiciel version ap cp csc">
+        <div class="code-meta"><span class="code-brand">SAMSUNG • GALAXY</span><span class="code-type">Information</span></div><h3>Version logiciel / firmware</h3><p>Affiche des informations de version du logiciel sur certains modèles Samsung.</p><div class="code-copy-row"><code>*#1234#</code><button class="copy-btn" data-code="*#1234#">Copier</button></div>
+      </article>
+      <article class="code-card" data-brand="Samsung" data-tags="samsung batterie état tension température">
+        <div class="code-meta"><span class="code-brand">SAMSUNG • GALAXY</span><span class="code-type">Batterie</span></div><h3>Informations batterie</h3><p>Menu d'information batterie présent sur certains appareils et firmwares Samsung.</p><div class="code-copy-row"><code>*#0228#</code><button class="copy-btn" data-code="*#0228#">Copier</button></div>
+      </article>
+      <article class="code-card" data-brand="Samsung" data-tags="samsung réseau service mode signal">
+        <div class="code-meta"><span class="code-brand">SAMSUNG • GALAXY</span><span class="code-type">Réseau</span></div><h3>Informations de service réseau</h3><p>Peut ouvrir un écran technique réseau. Consultez sans modifier les paramètres.</p><div class="code-copy-row"><code>*#0011#</code><button class="copy-btn" data-code="*#0011#">Copier</button></div>
+      </article>
+      <article class="code-card" data-brand="Xiaomi" data-tags="xiaomi redmi poco cit hardware test écran tactile capteur diagnostic">
+        <div class="code-meta"><span class="code-brand">XIAOMI • REDMI • POCO</span><span class="code-type">Diagnostic</span></div><h3>Menu CIT de test matériel</h3><p>Tests écran, tactile, capteurs, audio et autres composants selon le modèle. Peut aussi s'ouvrir via À propos du téléphone / version Kernel.</p><div class="code-copy-row"><code>*#*#6484#*#*</code><button class="copy-btn" data-code="*#*#6484#*#*">Copier</button></div>
+      </article>
+      <article class="code-card" data-brand="Xiaomi" data-tags="xiaomi redmi poco cit diagnostic alternatif">
+        <div class="code-meta"><span class="code-brand">XIAOMI • CERTAINS MODÈLES</span><span class="code-type">Diagnostic</span></div><h3>Accès CIT alternatif</h3><p>Code alternatif rapporté sur certains modèles Xiaomi / Redmi plus anciens.</p><div class="code-copy-row"><code>*#*#64663#*#*</code><button class="copy-btn" data-code="*#*#64663#*#*">Copier</button></div>
+      </article>
+      <article class="code-card" data-brand="Android" data-tags="android informations téléphone usage réseau wifi diagnostic">
+        <div class="code-meta"><span class="code-brand">ANDROID • COMPATIBILITÉ VARIABLE</span><span class="code-type">Information</span></div><h3>Menu informations téléphone</h3><p>Peut afficher l'état radio, les informations réseau et certaines statistiques sur des versions compatibles.</p><div class="code-copy-row"><code>*#*#4636#*#*</code><button class="copy-btn" data-code="*#*#4636#*#*">Copier</button></div>
+      </article>
+      <article class="code-card" data-brand="Tecno / Infinix / itel" data-tags="tecno infinix itel diagnostic test matériel hardware 6484">
+        <div class="code-meta"><span class="code-brand">TECNO • INFINIX • ITEL</span><span class="code-type">Diagnostic possible</span></div><h3>Menu de test matériel (selon modèle)</h3><p>Signalé sur certains appareils de ces marques. Si rien ne s'ouvre, utilisez les outils du fabricant ou Carlcare.</p><div class="code-copy-row"><code>*#*#6484#*#*</code><button class="copy-btn" data-code="*#*#6484#*#*">Copier</button></div>
+      </article>
+    </section>
+    <p id="noCodeResults" class="no-results" hidden>Aucun code trouvé. Essayez une autre recherche ou sélectionnez une autre marque.</p>
+    <div class="catalog-source"><b>Sources et vérification :</b> <a href="https://www.samsung.com/us/support/answer/ANS10003632/" target="_blank" rel="noopener">Samsung — diagnostics officiels</a> · <a href="https://www.samsung.com/uk/support/mobile-devices/how-to-find-the-model-and-serial-number-of-my-product/" target="_blank" rel="noopener">Samsung — IMEI</a> · <a href="https://www.mi.com/global/support/faq/details/KA-07069/" target="_blank" rel="noopener">Xiaomi — test tactile CIT</a> · <a href="https://www.carlcare.com/ke/tips-detail/how-to-use-ai-powered-diagnostics-and-repair-tools/" target="_blank" rel="noopener">Carlcare — diagnostics TECNO / Infinix / itel</a>. Vérifiez toujours la compatibilité avec votre modèle.</div>
+    <div class="apps-footer"><a href="index.html">← Retour à Famous Déblocage</a> · <a href="applications.html">Voir les applications utiles →</a></div>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    const searchInput = document.querySelector("#codeSearch");
+    const brandFilter = document.querySelector("#brandFilter");
+    const codeCards = [...document.querySelectorAll(".code-card")];
+    const codeCount = document.querySelector("#codeCount");
+    const empty = document.querySelector("#noCodeResults");
+    function filterCodes() {
+      const term = searchInput.value.trim().toLocaleLowerCase("fr");
+      const brand = brandFilter.value;
+      let visible = 0;
+      codeCards.forEach(card => {
+        const content = (card.innerText + " " + card.dataset.tags + " " + card.dataset.brand).toLocaleLowerCase("fr");
+        const match = content.includes(term) && (brand === "all" || card.dataset.brand === brand);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      codeCount.textContent = `${visible} code${visible > 1 ? "s" : ""}`;
+      empty.hidden = visible !== 0;
+    }
+    searchInput.addEventListener("input", filterCodes);
+    brandFilter.addEventListener("change", filterCodes);
+    document.querySelectorAll(".copy-btn").forEach(button => button.addEventListener("click", async () => {
+      const code = button.dataset.code;
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copié ✓";
+      } catch {
+        button.textContent = code;
+      }
+      setTimeout(() => button.textContent = "Copier", 1500);
+    }));
+  </script>
+</body>
+</html>
