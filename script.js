@@ -68,18 +68,10 @@ if (phoneSearchInput && phoneBrandCards.length) {
   });
 
   phoneBrandCards.forEach(card => {
-    card.addEventListener("click", () => {
-      phoneBrandCards.forEach(item => {
-        item.classList.remove("selected");
-      });
+  card.addEventListener("click", () => {
+    const brand = card.dataset.brand;
 
-      card.classList.add("selected");
-
-      phoneSearchInput.value = card.dataset.brand;
-
-      phoneSearchInput.dispatchEvent(
-        new Event("input")
-      );
-    });
+    window.location.href =
+      "modeles.html?brand=" + encodeURIComponent(brand);
   });
-}
+});
