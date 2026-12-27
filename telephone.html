@@ -160,25 +160,73 @@
 </footer>
 
 <script>
+  
+<script>
   const params = new URLSearchParams(window.location.search);
   const brand = params.get("brand") || "";
   const model = params.get("model") || "";
 
-  document.querySelector("#phoneTitle").textContent =
-    brand + " " + model;
+  const title = document.querySelector("#phoneTitle");
+  const info = document.querySelector("#phoneInfo");
+  const help = document.querySelector("#helpButton");
+  const cards = document.querySelectorAll(".detail-card");
 
-  document.querySelector("#phoneInfo").textContent =
-    "Cette page présente des conseils d'assistance pour le modèle " +
-    model + " de la marque " + brand +
-    ". Les étapes peuvent varier selon la version du logiciel.";
+  title.textContent = brand + " " + model;
 
-  document.querySelector("#helpButton").href =
+  help.href =
     "mailto:pfredelin6@gmail.com?subject=" +
     encodeURIComponent("Assistance " + brand + " " + model);
 
   document.querySelector("#year").textContent =
     new Date().getFullYear();
+
+  function updateList(list, items) {
+    list.innerHTML = "";
+
+    items.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      list.appendChild(li);
+    });
+  }
+
+  if (
+    brand.toLowerCase() === "samsung" &&
+    model.toLowerCase() === "galaxy a15"
+  ) {
+    info.textContent =
+      "Le Samsung Galaxy A15 est un smartphone Samsung. " +
+      "Voici quelques conseils pratiques pour résoudre " +
+      "certains problèmes courants.";
+
+    updateList(cards[1].querySelector("ul"), [
+      "Le Wi-Fi ne se connecte pas au réseau.",
+      "La batterie se décharge rapidement.",
+      "La charge rapide ne fonctionne pas.",
+      "Le téléphone devient lent.",
+      "Le téléphone ne répond plus correctement."
+    ]);
+
+    updateList(cards[2].querySelector("ol"), [
+      "WI-FI : ouvrez Paramètres, puis Connexions et Wi-Fi. Vérifiez que le Wi-Fi est activé.",
+      "BATTERIE : ouvrez Paramètres, puis Batterie. Consultez l'utilisation de la batterie par application.",
+      "CHARGE : vérifiez le câble et le chargeur compatibles. Nettoyez délicatement le port USB-C sans objet métallique.",
+      "CHARGE RAPIDE : allez dans Paramètres, Batterie, Paramètres de chargement. Vérifiez si l'option est disponible et activée.",
+      "TÉLÉPHONE BLOQUÉ : maintenez les touches Marche/Arrêt et Volume bas pendant plusieurs secondes pour essayer de redémarrer l'appareil.",
+      "MISES À JOUR : ouvrez Paramètres, Mise à jour du logiciel et vérifiez les mises à jour disponibles."
+    ]);
+
+    cards[3].querySelector("p").textContent =
+      "Suivez les étapes ci-dessus une par une. " +
+      "Si le problème persiste, demandez l'aide d'un technicien.";
+  } else {
+    info.textContent =
+      "Cette page présente des conseils d'assistance pour le modèle " +
+      model + " de la marque " + brand +
+      ". Un guide spécifique à ce modèle sera ajouté progressivement.";
+  }
 </script>
+  
 
 </body>
 </html>
