@@ -44,3 +44,11 @@ if ("IntersectionObserver" in window) {
     observer.observe(el);
   });
 }
+.site-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
