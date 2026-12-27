@@ -3,3 +3,10 @@
 @media(max-width:650px){.section-wrap{width:calc(100% - 36px)}.site-header{height:70px;padding:0 18px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid #edf0f3;padding:20px;flex-direction:column;align-items:stretch;gap:18px}.nav.open{display:flex}.nav-cta{text-align:center}.hero{grid-template-columns:1fr;padding-top:50px;padding-bottom:45px;gap:38px}.hero h1{font-size:49px}.hero-text{font-size:14px}.hero-visual{height:365px}.phone{transform:scale(.86) rotate(-5deg)}.card-top{top:35px}.card-bottom{bottom:32px}.hero-proof{font-size:10px;margin-top:25px}.stats{grid-template-columns:1fr 1fr;gap:18px}.stats div{padding:0 12px;border:0}.stats div:first-child{padding-left:12px}.section{padding-top:65px;padding-bottom:65px}.section-heading h2{font-size:34px}.section-heading>p{font-size:12px}.guide-grid{grid-template-columns:1fr}.guide-card p{min-height:0}.steps{grid-template-columns:1fr}.knowledge{grid-template-columns:1fr;gap:25px}.knowledge h2{font-size:36px}.contact-section{padding:55px 0}.contact-inner{align-items:flex-start;flex-direction:column}.contact-inner h2{font-size:34px}.footer-bottom{flex-direction:column}.result-count{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}.reveal.visible{opacity:1;transform:translateY(0)}[hidden]{display:none!important}
+.site-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
