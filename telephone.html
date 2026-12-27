@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15171b">
+  <title>Assistance téléphone | Famous Déblocage</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .phone-detail {
+      max-width: 900px;
+      margin: auto;
+      padding: 45px 20px 70px;
+    }
+    .detail-back {
+      display: inline-block;
+      color: #4778e3;
+      margin-bottom: 25px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .detail-hero {
+      background: #15171b;
+      color: white;
+      padding: 35px;
+      border-radius: 18px;
+      margin-bottom: 30px;
+    }
+    .detail-hero h1 {
+      font-size: clamp(27px, 5vw, 42px);
+      margin: 12px 0;
+    }
+    .detail-hero p {
+      color: #c5c9d0;
+      font-size: 14px;
+    }
+    .detail-card {
+      background: white;
+      border: 1px solid #e9edf2;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .detail-card h2 {
+      font-size: 19px;
+      margin: 0 0 12px;
+    }
+    .detail-card p, .detail-card li {
+      color: #626b78;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .detail-card li {
+      margin-bottom: 8px;
+    }
+    .help-button {
+      display: inline-block;
+      background: #4778e3;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+    .detail-warning {
+      background: #fff8e8;
+      border-left: 4px solid #e5a52b;
+      padding: 15px;
+      border-radius: 8px;
+      color: #73551c;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="file_0000000062689212a2db777d9d415ee9.png"
+         alt="Logo Famous Déblocage" class="site-logo">
+    <span>FAMOUS <b>DÉBLOCAGE</b></span>
+  </a>
+  <a href="index.html" class="text-link">Accueil ↗</a>
+</header>
+
+<main class="phone-detail">
+
+  <a href="javascript:history.back()" class="detail-back">
+    ← Retour aux modèles
+  </a>
+
+  <section class="detail-hero">
+    <div class="eyebrow">ASSISTANCE SMARTPHONE</div>
+    <h1 id="phoneTitle">Votre téléphone</h1>
+    <p>
+      Découvrez des conseils utiles pour comprendre et résoudre
+      les problèmes courants de votre appareil.
+    </p>
+  </section>
+
+  <section class="detail-card">
+    <h2>📱 Informations sur le téléphone</h2>
+    <p id="phoneInfo"></p>
+  </section>
+
+  <section class="detail-card">
+    <h2>🔧 Problèmes courants</h2>
+    <ul>
+      <li>Le téléphone ne s'allume pas.</li>
+      <li>La batterie se décharge rapidement.</li>
+      <li>Le téléphone devient lent ou se bloque.</li>
+      <li>Le Wi-Fi ou le Bluetooth ne fonctionne pas.</li>
+      <li>Le téléphone ne charge pas correctement.</li>
+      <li>Le stockage est presque plein.</li>
+    </ul>
+  </section>
+
+  <section class="detail-card">
+    <h2>💡 Premières solutions à essayer</h2>
+    <ol>
+      <li>Redémarrez votre téléphone.</li>
+      <li>Vérifiez si le mode avion est désactivé.</li>
+      <li>Vérifiez votre connexion Wi-Fi et Bluetooth.</li>
+      <li>Libérez de l'espace si le stockage est plein.</li>
+      <li>Installez les mises à jour officielles disponibles.</li>
+      <li>Essayez un autre câble et chargeur compatibles si le téléphone ne charge pas.</li>
+    </ol>
+  </section>
+
+  <section class="detail-card">
+    <h2>🛠️ Guide et assistance</h2>
+    <p>
+      Vous avez essayé les solutions mais le problème continue ?
+      Contactez Famous Déblocage pour obtenir une aide adaptée.
+    </p>
+
+    <div class="detail-warning">
+      Attention : ne réinitialisez pas votre téléphone sans
+      sauvegarder vos données. Une réinitialisation peut effacer
+      vos photos, fichiers et applications.
+    </div>
+
+    <a href="#" id="helpButton" class="help-button">
+      Demander de l'aide ↗
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer section-wrap">
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Famous Déblocage</span>
+    <span>Votre téléphone. Votre solution.</span>
+  </div>
+</footer>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const brand = params.get("brand") || "";
+  const model = params.get("model") || "";
+
+  document.querySelector("#phoneTitle").textContent =
+    brand + " " + model;
+
+  document.querySelector("#phoneInfo").textContent =
+    "Cette page présente des conseils d'assistance pour le modèle " +
+    model + " de la marque " + brand +
+    ". Les étapes peuvent varier selon la version du logiciel.";
+
+  document.querySelector("#helpButton").href =
+    "mailto:pfredelin6@gmail.com?subject=" +
+    encodeURIComponent("Assistance " + brand + " " + model);
+
+  document.querySelector("#year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
