@@ -1,1 +1,249 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15171b">
+  <title>Modèles de téléphones | Famous Déblocage</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .models-page {
+      padding-top: 55px;
+      padding-bottom: 70px;
+      min-height: 75vh;
+    }
+
+    .models-back {
+      display: inline-block;
+      color: #4778e3;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .models-page h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      margin: 12px 0;
+    }
+
+    .models-description {
+      color: #747b85;
+      font-size: 14px;
+    }
+
+    .models-search {
+      width: 100%;
+      max-width: 550px;
+      padding: 15px;
+      border: 1px solid #e5e8ed;
+      border-radius: 10px;
+      margin: 25px 0;
+      font: 14px "DM Sans", sans-serif;
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .model-card {
+      border: 1px solid #e9edf2;
+      border-radius: 14px;
+      padding: 22px;
+      background: white;
+    }
+
+    .model-card h3 {
+      font-family: "Space Grotesk", sans-serif;
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .model-card p {
+      font-size: 12px;
+      color: #747b85;
+    }
+
+    .model-card a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #4778e3;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .models-empty {
+      color: #747b85;
+      padding: 20px 0;
+    }
+
+    @media(max-width:650px) {
+      .models-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .model-card {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img
+      src="file_0000000062689212a2db777d9d415ee9.png"
+      alt="Logo Famous Déblocage"
+      class="site-logo"
+    >
+    <span>FAMOUS <b>DÉBLOCAGE</b></span>
+  </a>
+  <a href="index.html" class="text-link">Accueil ↗</a>
+</header>
+
+<main class="models-page section-wrap">
+  <a href="index.html#phone-search" class="models-back">
+    ← Retour aux marques
+  </a>
+
+  <div class="eyebrow">CATALOGUE SMARTPHONE</div>
+  <h1 id="brandTitle">Modèles de téléphones</h1>
+  <p class="models-description">
+    Choisissez votre modèle pour découvrir les informations disponibles.
+  </p>
+
+  <input
+    type="search"
+    id="modelSearch"
+    class="models-search"
+    placeholder="Rechercher un modèle..."
+    aria-label="Rechercher un modèle"
+  >
+
+  <div class="models-grid" id="modelsGrid"></div>
+  <p class="models-empty" id="modelsEmpty" hidden>
+    Aucun modèle trouvé.
+  </p>
+</main>
+
+<footer class="footer section-wrap">
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Famous Déblocage</span>
+    <span>Votre téléphone. Votre solution.</span>
+  </div>
+</footer>
+
+<script>
+  const phoneModels = {
+    "Samsung": [
+      "Galaxy A05", "Galaxy A05s", "Galaxy A14",
+      "Galaxy A15", "Galaxy A24", "Galaxy A25",
+      "Galaxy A34", "Galaxy A54", "Galaxy S21",
+      "Galaxy S22", "Galaxy S23", "Galaxy S24"
+    ],
+    "Tecno": [
+      "Spark 8", "Spark 10", "Spark 20",
+      "Spark 20 Pro", "Camon 19", "Camon 20",
+      "Camon 30", "Pova 5", "Pova 6"
+    ],
+    "Infinix": [
+      "Smart 7", "Smart 8", "Hot 30",
+      "Hot 40", "Hot 50", "Note 30",
+      "Note 40", "Zero 30"
+    ],
+    "Xiaomi": [
+      "Redmi 12", "Redmi 13C", "Redmi Note 12",
+      "Redmi Note 13", "Redmi Note 14",
+      "Poco X5", "Poco X6"
+    ],
+    "Itel": [
+      "A18", "A49", "A60", "A70",
+      "P40", "P55", "S23"
+    ],
+    "Motorola": [
+      "Moto G Power", "Moto G Stylus",
+      "Moto G Play", "Moto G54",
+      "Edge 40", "Edge 50"
+    ],
+    "Huawei": [
+      "P30", "P30 Lite", "P40",
+      "P40 Lite", "Nova 9", "Nova 11",
+      "Y7", "Y9"
+    ],
+    "Oppo": [
+      "A17", "A38", "A58", "A78",
+      "Reno 8", "Reno 10", "Reno 11"
+    ],
+    "Vivo": [
+      "Y17", "Y21", "Y27", "Y36",
+      "Y17s", "V25", "V30"
+    ],
+    "Google Pixel": [
+      "Pixel 6", "Pixel 6a", "Pixel 7",
+      "Pixel 7a", "Pixel 8", "Pixel 8a",
+      "Pixel 9"
+    ]
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const brand = params.get("brand");
+
+  const title = document.querySelector("#brandTitle");
+  const grid = document.querySelector("#modelsGrid");
+  const search = document.querySelector("#modelSearch");
+  const empty = document.querySelector("#modelsEmpty");
+
+  const models = phoneModels[brand] || [];
+
+  title.textContent = brand
+    ? "Modèles " + brand
+    : "Marque inconnue";
+
+  function showModels(filter = "") {
+    grid.innerHTML = "";
+
+    const filtered = models.filter(model =>
+      model.toLowerCase().includes(filter.toLowerCase())
+    );
+
+    filtered.forEach(model => {
+      const card = document.createElement("article");
+      card.className = "model-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = model;
+
+      const description = document.createElement("p");
+      description.textContent = "Informations et assistance pour ce modèle.";
+
+      const link = document.createElement("a");
+      link.href = "mailto:pfredelin6@gmail.com?subject=" +
+        encodeURIComponent("Assistance " + brand + " " + model);
+      link.textContent = "Demander de l'aide ↗";
+
+      card.append(heading, description, link);
+      grid.appendChild(card);
+    });
+
+    empty.hidden = filtered.length !== 0;
+  }
+
+  search.addEventListener("input", () => {
+    showModels(search.value.trim());
+  });
+
+  showModels();
+
+  document.querySelector("#year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
