@@ -44,3 +44,42 @@ if ("IntersectionObserver" in window) {
     observer.observe(el);
   });
 }
+// FAMOUS DÉBLOCAGE - PHONE SEARCH
+const phoneSearchInput = document.querySelector("#phoneSearchInput");
+const phoneBrandCards = document.querySelectorAll(".phone-brand");
+
+if (phoneSearchInput && phoneBrandCards.length) {
+
+  phoneSearchInput.addEventListener("input", () => {
+    const search = phoneSearchInput.value
+      .toLowerCase()
+      .trim();
+
+    phoneBrandCards.forEach(card => {
+      const brand = card.dataset.brand.toLowerCase();
+      const models = card.dataset.models.toLowerCase();
+
+      const matches =
+        brand.includes(search) ||
+        models.includes(search);
+
+      card.hidden = !matches;
+    });
+  });
+
+  phoneBrandCards.forEach(card => {
+    card.addEventListener("click", () => {
+      phoneBrandCards.forEach(item => {
+        item.classList.remove("selected");
+      });
+
+      card.classList.add("selected");
+
+      phoneSearchInput.value = card.dataset.brand;
+
+      phoneSearchInput.dispatchEvent(
+        new Event("input")
+      );
+    });
+  });
+}
