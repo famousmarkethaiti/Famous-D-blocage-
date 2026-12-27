@@ -224,10 +224,13 @@
       description.textContent = "Informations et assistance pour ce modèle.";
 
       const link = document.createElement("a");
-      link.href = "mailto:pfredelin6@gmail.com?subject=" +
-        encodeURIComponent("Assistance " + brand + " " + model);
-      link.textContent = "Demander de l'aide ↗";
 
+link.href = "telephone.html?brand=" +
+  encodeURIComponent(brand) +
+  "&model=" +
+  encodeURIComponent(model);
+
+link.textContent = "Voir les solutions ↗";
       card.append(heading, description, link);
       grid.appendChild(card);
     });
