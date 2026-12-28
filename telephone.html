@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15171b">
+
   <title>Assistance smartphone | Famous Déblocage</title>
 
   <link rel="stylesheet" href="style.css">
@@ -20,6 +22,7 @@
       color: #4778e3;
       font-weight: 700;
       margin-bottom: 25px;
+      text-decoration: none;
     }
 
     .detail-hero {
@@ -60,8 +63,17 @@
       line-height: 1.8;
     }
 
-    .detail-card li {
-      margin-bottom: 10px;
+    #problemList,
+    #solutionList {
+      display: block;
+      padding-left: 25px;
+      margin-top: 15px;
+    }
+
+    #problemList li,
+    #solutionList li {
+      display: list-item;
+      margin-bottom: 12px;
     }
 
     .help-button {
@@ -73,6 +85,10 @@
       text-decoration: none;
       font-weight: 700;
       margin-top: 15px;
+    }
+
+    .help-button:hover {
+      background: #315fc2;
     }
 
     .detail-warning {
@@ -92,7 +108,19 @@
       margin-bottom: 12px;
     }
 
+    .empty-message {
+      color: #c0392b;
+      background: #fff0ed;
+      padding: 15px;
+      border-radius: 10px;
+      line-height: 1.6;
+    }
+
     @media(max-width:600px) {
+      .phone-detail {
+        padding: 25px 15px 50px;
+      }
+
       .detail-hero {
         padding: 25px;
       }
@@ -101,20 +129,6 @@
         padding: 18px;
       }
     }
-    #problemList,
-#solutionList {
-  display: block;
-  padding-left: 25px;
-  margin-top: 15px;
-}
-
-#problemList li,
-#solutionList li {
-  display: list-item;
-  color: #626b78;
-  line-height: 1.8;
-  margin-bottom: 12px;
-}
   </style>
 </head>
 
@@ -149,6 +163,8 @@
     </p>
   </section>
 
+  <div id="pageMessage" hidden></div>
+
   <section class="detail-card">
     <h2>📱 Informations sur le téléphone</h2>
     <p id="phoneInfo"></p>
@@ -158,13 +174,11 @@
     <div class="guide-status" id="guideStatus"></div>
 
     <h2>🔧 Problèmes courants</h2>
-
     <ul id="problemList"></ul>
   </section>
 
   <section class="detail-card">
     <h2>💡 Solutions et vérifications</h2>
-
     <ol id="solutionList"></ol>
   </section>
 
@@ -197,11 +211,20 @@
 </footer>
 
 <script>
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  // RÉCUPÉRATION DES INFORMATIONS DE L'URL
   const params = new URLSearchParams(window.location.search);
 
-  const brand = params.get("brand") || "";
-  const model = params.get("model") || "";
+  const brand = (params.get("brand") || "").trim();
+  const model = (params.get("model") || "").trim();
 
+  const normalizedBrand = brand.toLowerCase().replace(/\s+/g, " ");
+  const normalizedModel = model.toLowerCase().replace(/\s+/g, " ");
+
+  // ÉLÉMENTS HTML
   const title = document.querySelector("#phoneTitle");
   const intro = document.querySelector("#phoneIntro");
   const info = document.querySelector("#phoneInfo");
@@ -210,35 +233,84 @@
   const solutions = document.querySelector("#solutionList");
   const helpText = document.querySelector("#helpText");
   const helpButton = document.querySelector("#helpButton");
+  const pageMessage = document.querySelector("#pageMessage");
 
-  title.textContent = brand + " " + model;
-
-  document.title = brand + " " + model +
-    " | Famous Déblocage";
-
-  info.textContent =
-    "Vous consultez la page d'assistance du " +
-    brand + " " + model +
-    ". Les fonctions et paramètres peuvent varier selon " +
-    la version du système et les mises à jour installées.";
-
+  // ANNÉE AUTOMATIQUE
   document.querySelector("#year").textContent =
     new Date().getFullYear();
 
-  helpButton.href =
-    "mailto:pfredelin6@gmail.com?subject=" +
-    encodeURIComponent("Assistance " + brand + " " + model);
-
+  // FONCTION POUR REMPLIR LES LISTES
   function fillList(element, items) {
-    element.innerHTML = "";
+    element.replaceChildren();
 
-    items.forEach(item => {
+    if (!Array.isArray(items) || items.length === 0) {
+      const li = document.createElement("li");
+      li.textContent = "Aucune information disponible pour le moment.";
+      element.appendChild(li);
+      return;
+    }
+
+    items.forEach(function (item) {
       const li = document.createElement("li");
       li.textContent = item;
       element.appendChild(li);
     });
   }
 
+  // VÉRIFICATION DES INFORMATIONS
+  if (!brand || !model) {
+    title.textContent = "Téléphone non identifié";
+    intro.textContent =
+      "Les informations du téléphone sont incomplètes.";
+
+    info.textContent =
+      "Veuillez retourner au catalogue et sélectionner une marque et un modèle.";
+
+    status.textContent = "INFORMATIONS MANQUANTES";
+
+    pageMessage.hidden = false;
+    pageMessage.className = "empty-message";
+    pageMessage.textContent =
+      "Impossible de charger le guide. Sélectionnez un téléphone depuis le catalogue.";
+
+    fillList(problems, []);
+    fillList(solutions, []);
+
+    helpText.textContent =
+      "Retournez au catalogue pour sélectionner votre téléphone.";
+
+    helpButton.href = "index.html";
+    helpButton.textContent = "Retour au catalogue";
+
+    return;
+  }
+
+  // TITRE ET INFORMATIONS
+  title.textContent = brand + " " + model;
+
+  document.title =
+    brand + " " + model + " | Famous Déblocage";
+
+  info.textContent =
+    "Vous consultez la page d'assistance du " +
+    brand + " " + model +
+    ". Les fonctions et paramètres peuvent varier selon " +
+    "la version du système et les mises à jour installées.";
+
+  // BOUTON D'ASSISTANCE
+  helpButton.href =
+    "mailto:pfredelin6@gmail.com?subject=" +
+    encodeURIComponent("Assistance " + brand + " " + model) +
+    "&body=" +
+    encodeURIComponent(
+      "Bonjour Famous Déblocage,\n\n" +
+      "J'ai besoin d'assistance pour mon téléphone.\n" +
+      "Marque : " + brand + "\n" +
+      "Modèle : " + model + "\n\n" +
+      "Mon problème :\n"
+    );
+
+  // PROBLÈMES GÉNÉRAUX
   const commonProblems = [
     "Le téléphone ne s'allume pas.",
     "La batterie se décharge rapidement.",
@@ -247,15 +319,17 @@
     "Le téléphone ne charge pas correctement."
   ];
 
+  // SOLUTIONS GÉNÉRALES
   const commonSolutions = [
-    "Si le téléphone ne s'allume pas, essayez de le charger avec un câble et un chargeur compatibles pendant un certain temps. Vérifiez aussi la prise électrique.",
+    "Si le téléphone ne s'allume pas, essayez de le charger avec un câble et un chargeur compatibles. Vérifiez aussi la prise électrique.",
     "Si la batterie se décharge rapidement, vérifiez quelles applications consomment le plus d'énergie dans les paramètres Batterie.",
     "Si le téléphone est lent, redémarrez-le et vérifiez si une mise à jour officielle est disponible.",
-    "Si le Wi-Fi ne fonctionne pas, désactivez puis réactivez le Wi-Fi et vérifiez le routeur. Vous pouvez aussi redémarrer le téléphone.",
-    "Si le téléphone ne charge pas, essayez un autre câble et chargeur compatibles. Vérifiez le port de charge sans y insérer d'objet métallique.",
+    "Si le Wi-Fi ne fonctionne pas, désactivez puis réactivez le Wi-Fi et vérifiez le routeur.",
+    "Si le téléphone ne charge pas, essayez un autre câble et chargeur compatibles. N'insérez aucun objet métallique dans le port.",
     "Si le problème continue, sauvegardez vos données et demandez une assistance avant de tenter une réinitialisation."
   ];
 
+  // GUIDE PAR DÉFAUT
   let guide = {
     problems: commonProblems,
     solutions: commonSolutions,
@@ -264,13 +338,18 @@
     help: "Un guide technique plus détaillé pour ce modèle sera ajouté progressivement."
   };
 
-  const key = (brand + " " + model).toLowerCase();
+  // IDENTIFICATION DU TÉLÉPHONE
+  const key = normalizedBrand + " " + normalizedModel;
 
-  // GUIDE SPECIAL SAMSUNG GALAXY A15
-  if (key.includes("samsung galaxy a15")) {
+  // GUIDE SAMSUNG GALAXY A15
+  if (
+    normalizedBrand === "samsung" &&
+    normalizedModel.includes("galaxy a15")
+  ) {
     guide = {
       status: "GUIDE SAMSUNG GALAXY A15",
       intro: "Conseils de dépannage pour le Samsung Galaxy A15.",
+
       problems: [
         "Le Galaxy A15 ne se charge pas correctement.",
         "La batterie se décharge rapidement.",
@@ -278,21 +357,24 @@
         "Le téléphone devient lent ou ne répond plus.",
         "La charge rapide ne semble pas fonctionner."
       ],
+
       solutions: [
         "CHARGE : vérifiez le câble USB-C, le chargeur compatible et la prise électrique. Examinez le port de charge sans utiliser d'objet métallique.",
         "BATTERIE : ouvrez Paramètres puis Batterie pour consulter l'utilisation de l'énergie par application.",
         "WI-FI : ouvrez Paramètres, Connexions puis Wi-Fi. Vérifiez que le Wi-Fi est activé et que le réseau fonctionne.",
         "TÉLÉPHONE BLOQUÉ : essayez de maintenir simultanément Marche/Arrêt et Volume bas pendant plusieurs secondes pour forcer un redémarrage.",
-        "CHARGE RAPIDE : ouvrez Paramètres puis Batterie et Paramètres de chargement. Vérifiez si l'option de charge rapide est disponible et activée.",
+        "CHARGE RAPIDE : vérifiez dans les paramètres Batterie si l'option est disponible et activée.",
         "MISE À JOUR : ouvrez Paramètres puis Mise à jour du logiciel et vérifiez les mises à jour disponibles."
       ],
+
       help: "Si ces vérifications ne résolvent pas le problème de votre Galaxy A15, contactez Famous Déblocage pour obtenir une assistance."
     };
   }
 
   // GUIDE SAMSUNG
-  else if (brand.toLowerCase() === "samsung") {
+  else if (normalizedBrand === "samsung") {
     guide.status = "CONSEILS SAMSUNG";
+
     guide.solutions = [
       "Ouvrez Paramètres et recherchez la fonction liée au problème rencontré.",
       "Pour le Wi-Fi, consultez Paramètres puis Connexions puis Wi-Fi.",
@@ -304,8 +386,9 @@
   }
 
   // GUIDE TECNO
-  else if (brand.toLowerCase() === "tecno") {
+  else if (normalizedBrand === "tecno") {
     guide.status = "CONSEILS TECNO";
+
     guide.solutions = [
       "Ouvrez les paramètres du téléphone et recherchez Batterie pour vérifier la consommation.",
       "Vérifiez les applications récemment installées si le téléphone est devenu lent.",
@@ -317,8 +400,9 @@
   }
 
   // GUIDE INFINIX
-  else if (brand.toLowerCase() === "infinix") {
+  else if (normalizedBrand === "infinix") {
     guide.status = "CONSEILS INFINIX";
+
     guide.solutions = [
       "Consultez les paramètres Batterie pour identifier les applications énergivores.",
       "Vérifiez l'espace disponible dans le stockage du téléphone.",
@@ -330,8 +414,9 @@
   }
 
   // GUIDE XIAOMI
-  else if (brand.toLowerCase() === "xiaomi") {
+  else if (normalizedBrand === "xiaomi") {
     guide.status = "CONSEILS XIAOMI";
+
     guide.solutions = [
       "Ouvrez les paramètres et vérifiez l'état de la batterie.",
       "Si le téléphone est lent, vérifiez le stockage et les applications en arrière-plan.",
@@ -343,8 +428,9 @@
   }
 
   // GUIDE ITEL
-  else if (brand.toLowerCase() === "itel") {
+  else if (normalizedBrand === "itel") {
     guide.status = "CONSEILS ITEL";
+
     guide.solutions = [
       "Vérifiez la charge et le câble USB avant de conclure à une panne de batterie.",
       "Libérez de l'espace si le stockage est presque plein.",
@@ -356,8 +442,9 @@
   }
 
   // GUIDE MOTOROLA
-  else if (brand.toLowerCase() === "motorola") {
+  else if (normalizedBrand === "motorola") {
     guide.status = "CONSEILS MOTOROLA";
+
     guide.solutions = [
       "Redémarrez le téléphone si une application ou le système se bloque.",
       "Consultez les paramètres Batterie pour analyser la consommation.",
@@ -369,8 +456,9 @@
   }
 
   // GUIDE HUAWEI
-  else if (brand.toLowerCase() === "huawei") {
+  else if (normalizedBrand === "huawei") {
     guide.status = "CONSEILS HUAWEI";
+
     guide.solutions = [
       "Vérifiez les paramètres Batterie et les applications qui consomment de l'énergie.",
       "Pour le Wi-Fi, vérifiez le réseau et redémarrez la connexion si nécessaire.",
@@ -382,8 +470,9 @@
   }
 
   // GUIDE OPPO
-  else if (brand.toLowerCase() === "oppo") {
+  else if (normalizedBrand === "oppo") {
     guide.status = "CONSEILS OPPO";
+
     guide.solutions = [
       "Vérifiez la consommation de la batterie dans les paramètres.",
       "Si le téléphone est lent, redémarrez-le et vérifiez le stockage.",
@@ -395,8 +484,9 @@
   }
 
   // GUIDE VIVO
-  else if (brand.toLowerCase() === "vivo") {
+  else if (normalizedBrand === "vivo") {
     guide.status = "CONSEILS VIVO";
+
     guide.solutions = [
       "Vérifiez la consommation d'énergie dans les paramètres Batterie.",
       "Si le téléphone est lent, vérifiez le stockage puis redémarrez l'appareil.",
@@ -408,8 +498,13 @@
   }
 
   // GUIDE GOOGLE PIXEL
-  else if (brand.toLowerCase() === "google pixel") {
+  else if (
+    normalizedBrand === "google pixel" ||
+    normalizedBrand === "google" ||
+    normalizedBrand === "pixel"
+  ) {
     guide.status = "CONSEILS GOOGLE PIXEL";
+
     guide.solutions = [
       "Vérifiez l'état de la batterie dans les paramètres.",
       "Si le téléphone est lent, redémarrez-le et vérifiez les mises à jour.",
@@ -420,12 +515,15 @@
     ];
   }
 
+  // AFFICHAGE FINAL
   intro.textContent = guide.intro;
   status.textContent = guide.status;
   helpText.textContent = guide.help;
 
   fillList(problems, guide.problems);
   fillList(solutions, guide.solutions);
+
+});
 </script>
 
 </body>
