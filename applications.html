@@ -473,6 +473,7 @@
 
 <!-- Menu mobile : script indépendant pour cette page -->
 <script>
+  // Menu mobile
   const menuToggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#navigation");
 
@@ -491,7 +492,43 @@
       });
     });
   }
+
+  // Recherche des applications
+  const appSearch = document.querySelector("#appSearch");
+  const appItems = document.querySelectorAll(
+    ".apps-section:nth-of-type(2) .app-item"
+  );
+
+  if (appSearch && appItems.length) {
+    appSearch.addEventListener("input", () => {
+      const term = appSearch.value.trim().toLowerCase();
+      let visible = 0;
+
+      appItems.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        const match = text.includes(term);
+
+        item.hidden = !match;
+
+        if (match) visible++;
+      });
+
+      let message = document.querySelector("#noAppResults");
+
+      if (!message) {
+        message = document.createElement("p");
+        message.id = "noAppResults";
+        message.textContent = "Aucune application trouvée.";
+        message.style.color = "#78818c";
+        message.style.fontSize = "13px";
+        appSearch.parentElement.after(message);
+      }
+
+      message.hidden = visible !== 0;
+    });
+  }
 </script>
 
 </body>
 </html>
+
