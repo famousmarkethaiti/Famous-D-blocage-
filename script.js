@@ -75,3 +75,4 @@ if (phoneSearchInput && phoneBrandCards.length) {
       "modeles.html?brand=" + encodeURIComponent(brand);
   });
 });
+}
