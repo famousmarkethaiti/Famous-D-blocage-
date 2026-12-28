@@ -1,60 +1,69 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15171b">
-  <title>Assistance téléphone | Famous Déblocage</title>
+  <title>Assistance smartphone | Famous Déblocage</title>
+
   <link rel="stylesheet" href="style.css">
 
   <style>
     .phone-detail {
       max-width: 900px;
       margin: auto;
-      padding: 45px 20px 70px;
+      padding: 40px 20px 70px;
     }
+
     .detail-back {
       display: inline-block;
       color: #4778e3;
-      margin-bottom: 25px;
       font-weight: 700;
-      font-size: 13px;
+      margin-bottom: 25px;
     }
+
     .detail-hero {
       background: #15171b;
       color: white;
       padding: 35px;
       border-radius: 18px;
-      margin-bottom: 30px;
+      margin-bottom: 25px;
     }
+
     .detail-hero h1 {
       font-size: clamp(27px, 5vw, 42px);
       margin: 12px 0;
     }
+
     .detail-hero p {
       color: #c5c9d0;
-      font-size: 14px;
+      line-height: 1.7;
     }
+
     .detail-card {
       background: white;
       border: 1px solid #e9edf2;
       border-radius: 14px;
       padding: 22px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
+
     .detail-card h2 {
-      font-size: 19px;
-      margin: 0 0 12px;
+      font-size: 20px;
+      margin-bottom: 15px;
     }
-    .detail-card p, .detail-card li {
+
+    .detail-card p,
+    .detail-card li {
       color: #626b78;
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.8;
     }
+
     .detail-card li {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
+
     .help-button {
       display: inline-block;
       background: #4778e3;
@@ -63,8 +72,9 @@
       border-radius: 10px;
       text-decoration: none;
       font-weight: 700;
-      margin-top: 12px;
+      margin-top: 15px;
     }
+
     .detail-warning {
       background: #fff8e8;
       border-left: 4px solid #e5a52b;
@@ -72,7 +82,24 @@
       border-radius: 8px;
       color: #73551c;
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.7;
+    }
+
+    .guide-status {
+      color: #4778e3;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    @media(max-width:600px) {
+      .detail-hero {
+        padding: 25px;
+      }
+
+      .detail-card {
+        padding: 18px;
+      }
     }
   </style>
 </head>
@@ -81,11 +108,15 @@
 
 <header class="site-header">
   <a class="brand" href="index.html">
-    <img src="file_0000000062689212a2db777d9d415ee9.png"
-         alt="Logo Famous Déblocage" class="site-logo">
+    <img
+      src="file_0000000062689212a2db777d9d415ee9.png"
+      alt="Logo Famous Déblocage"
+      class="site-logo"
+    >
     <span>FAMOUS <b>DÉBLOCAGE</b></span>
   </a>
-  <a href="index.html" class="text-link">Accueil ↗</a>
+
+  <a href="index.html">Accueil ↗</a>
 </header>
 
 <main class="phone-detail">
@@ -96,10 +127,11 @@
 
   <section class="detail-hero">
     <div class="eyebrow">ASSISTANCE SMARTPHONE</div>
+
     <h1 id="phoneTitle">Votre téléphone</h1>
-    <p>
-      Découvrez des conseils utiles pour comprendre et résoudre
-      les problèmes courants de votre appareil.
+
+    <p id="phoneIntro">
+      Découvrez les conseils et solutions pour votre appareil.
     </p>
   </section>
 
@@ -109,40 +141,31 @@
   </section>
 
   <section class="detail-card">
+    <div class="guide-status" id="guideStatus"></div>
+
     <h2>🔧 Problèmes courants</h2>
-    <ul>
-      <li>Le téléphone ne s'allume pas.</li>
-      <li>La batterie se décharge rapidement.</li>
-      <li>Le téléphone devient lent ou se bloque.</li>
-      <li>Le Wi-Fi ou le Bluetooth ne fonctionne pas.</li>
-      <li>Le téléphone ne charge pas correctement.</li>
-      <li>Le stockage est presque plein.</li>
-    </ul>
+
+    <ul id="problemList"></ul>
   </section>
 
   <section class="detail-card">
-    <h2>💡 Premières solutions à essayer</h2>
-    <ol>
-      <li>Redémarrez votre téléphone.</li>
-      <li>Vérifiez si le mode avion est désactivé.</li>
-      <li>Vérifiez votre connexion Wi-Fi et Bluetooth.</li>
-      <li>Libérez de l'espace si le stockage est plein.</li>
-      <li>Installez les mises à jour officielles disponibles.</li>
-      <li>Essayez un autre câble et chargeur compatibles si le téléphone ne charge pas.</li>
-    </ol>
+    <h2>💡 Solutions et vérifications</h2>
+
+    <ol id="solutionList"></ol>
   </section>
 
   <section class="detail-card">
     <h2>🛠️ Guide et assistance</h2>
-    <p>
-      Vous avez essayé les solutions mais le problème continue ?
-      Contactez Famous Déblocage pour obtenir une aide adaptée.
+
+    <p id="helpText">
+      Si le problème persiste, demandez une assistance adaptée.
     </p>
 
     <div class="detail-warning">
-      Attention : ne réinitialisez pas votre téléphone sans
-      sauvegarder vos données. Une réinitialisation peut effacer
-      vos photos, fichiers et applications.
+      Attention : avant toute réinitialisation, sauvegardez vos
+      photos, fichiers et contacts. Une réinitialisation peut
+      effacer vos données. Ne tentez pas de contourner la sécurité
+      ou le verrouillage d'un appareil qui ne vous appartient pas.
     </div>
 
     <a href="#" id="helpButton" class="help-button">
@@ -155,78 +178,241 @@
 <footer class="footer section-wrap">
   <div class="footer-bottom">
     <span>© <span id="year"></span> Famous Déblocage</span>
-    <span>Votre téléphone. Votre solution.</span>
+    <span>Assistance smartphone</span>
   </div>
 </footer>
 
 <script>
-  
-<script>
   const params = new URLSearchParams(window.location.search);
+
   const brand = params.get("brand") || "";
   const model = params.get("model") || "";
 
   const title = document.querySelector("#phoneTitle");
+  const intro = document.querySelector("#phoneIntro");
   const info = document.querySelector("#phoneInfo");
-  const help = document.querySelector("#helpButton");
-  const cards = document.querySelectorAll(".detail-card");
+  const status = document.querySelector("#guideStatus");
+  const problems = document.querySelector("#problemList");
+  const solutions = document.querySelector("#solutionList");
+  const helpText = document.querySelector("#helpText");
+  const helpButton = document.querySelector("#helpButton");
 
   title.textContent = brand + " " + model;
 
-  help.href =
-    "mailto:pfredelin6@gmail.com?subject=" +
-    encodeURIComponent("Assistance " + brand + " " + model);
+  document.title = brand + " " + model +
+    " | Famous Déblocage";
+
+  info.textContent =
+    "Vous consultez la page d'assistance du " +
+    brand + " " + model +
+    ". Les fonctions et paramètres peuvent varier selon " +
+    la version du système et les mises à jour installées.";
 
   document.querySelector("#year").textContent =
     new Date().getFullYear();
 
-  function updateList(list, items) {
-    list.innerHTML = "";
+  helpButton.href =
+    "mailto:pfredelin6@gmail.com?subject=" +
+    encodeURIComponent("Assistance " + brand + " " + model);
+
+  function fillList(element, items) {
+    element.innerHTML = "";
 
     items.forEach(item => {
       const li = document.createElement("li");
       li.textContent = item;
-      list.appendChild(li);
+      element.appendChild(li);
     });
   }
 
-  if (
-    brand.toLowerCase() === "samsung" &&
-    model.toLowerCase() === "galaxy a15"
-  ) {
-    info.textContent =
-      "Le Samsung Galaxy A15 est un smartphone Samsung. " +
-      "Voici quelques conseils pratiques pour résoudre " +
-      "certains problèmes courants.";
+  const commonProblems = [
+    "Le téléphone ne s'allume pas.",
+    "La batterie se décharge rapidement.",
+    "Le téléphone devient lent ou se bloque.",
+    "Le Wi-Fi ou le Bluetooth ne fonctionne pas.",
+    "Le téléphone ne charge pas correctement."
+  ];
 
-    updateList(cards[1].querySelector("ul"), [
-      "Le Wi-Fi ne se connecte pas au réseau.",
-      "La batterie se décharge rapidement.",
-      "La charge rapide ne fonctionne pas.",
-      "Le téléphone devient lent.",
-      "Le téléphone ne répond plus correctement."
-    ]);
+  const commonSolutions = [
+    "Si le téléphone ne s'allume pas, essayez de le charger avec un câble et un chargeur compatibles pendant un certain temps. Vérifiez aussi la prise électrique.",
+    "Si la batterie se décharge rapidement, vérifiez quelles applications consomment le plus d'énergie dans les paramètres Batterie.",
+    "Si le téléphone est lent, redémarrez-le et vérifiez si une mise à jour officielle est disponible.",
+    "Si le Wi-Fi ne fonctionne pas, désactivez puis réactivez le Wi-Fi et vérifiez le routeur. Vous pouvez aussi redémarrer le téléphone.",
+    "Si le téléphone ne charge pas, essayez un autre câble et chargeur compatibles. Vérifiez le port de charge sans y insérer d'objet métallique.",
+    "Si le problème continue, sauvegardez vos données et demandez une assistance avant de tenter une réinitialisation."
+  ];
 
-    updateList(cards[2].querySelector("ol"), [
-      "WI-FI : ouvrez Paramètres, puis Connexions et Wi-Fi. Vérifiez que le Wi-Fi est activé.",
-      "BATTERIE : ouvrez Paramètres, puis Batterie. Consultez l'utilisation de la batterie par application.",
-      "CHARGE : vérifiez le câble et le chargeur compatibles. Nettoyez délicatement le port USB-C sans objet métallique.",
-      "CHARGE RAPIDE : allez dans Paramètres, Batterie, Paramètres de chargement. Vérifiez si l'option est disponible et activée.",
-      "TÉLÉPHONE BLOQUÉ : maintenez les touches Marche/Arrêt et Volume bas pendant plusieurs secondes pour essayer de redémarrer l'appareil.",
-      "MISES À JOUR : ouvrez Paramètres, Mise à jour du logiciel et vérifiez les mises à jour disponibles."
-    ]);
+  let guide = {
+    problems: commonProblems,
+    solutions: commonSolutions,
+    status: "CONSEILS GÉNÉRAUX",
+    intro: "Conseils de dépannage pour votre smartphone.",
+    help: "Un guide technique plus détaillé pour ce modèle sera ajouté progressivement."
+  };
 
-    cards[3].querySelector("p").textContent =
-      "Suivez les étapes ci-dessus une par une. " +
-      "Si le problème persiste, demandez l'aide d'un technicien.";
-  } else {
-    info.textContent =
-      "Cette page présente des conseils d'assistance pour le modèle " +
-      model + " de la marque " + brand +
-      ". Un guide spécifique à ce modèle sera ajouté progressivement.";
+  const key = (brand + " " + model).toLowerCase();
+
+  // GUIDE SPECIAL SAMSUNG GALAXY A15
+  if (key.includes("samsung galaxy a15")) {
+    guide = {
+      status: "GUIDE SAMSUNG GALAXY A15",
+      intro: "Conseils de dépannage pour le Samsung Galaxy A15.",
+      problems: [
+        "Le Galaxy A15 ne se charge pas correctement.",
+        "La batterie se décharge rapidement.",
+        "Le Wi-Fi ne se connecte pas.",
+        "Le téléphone devient lent ou ne répond plus.",
+        "La charge rapide ne semble pas fonctionner."
+      ],
+      solutions: [
+        "CHARGE : vérifiez le câble USB-C, le chargeur compatible et la prise électrique. Examinez le port de charge sans utiliser d'objet métallique.",
+        "BATTERIE : ouvrez Paramètres puis Batterie pour consulter l'utilisation de l'énergie par application.",
+        "WI-FI : ouvrez Paramètres, Connexions puis Wi-Fi. Vérifiez que le Wi-Fi est activé et que le réseau fonctionne.",
+        "TÉLÉPHONE BLOQUÉ : essayez de maintenir simultanément Marche/Arrêt et Volume bas pendant plusieurs secondes pour forcer un redémarrage.",
+        "CHARGE RAPIDE : ouvrez Paramètres puis Batterie et Paramètres de chargement. Vérifiez si l'option de charge rapide est disponible et activée.",
+        "MISE À JOUR : ouvrez Paramètres puis Mise à jour du logiciel et vérifiez les mises à jour disponibles."
+      ],
+      help: "Si ces vérifications ne résolvent pas le problème de votre Galaxy A15, contactez Famous Déblocage pour obtenir une assistance."
+    };
   }
+
+  // GUIDE SAMSUNG
+  else if (brand.toLowerCase() === "samsung") {
+    guide.status = "CONSEILS SAMSUNG";
+    guide.solutions = [
+      "Ouvrez Paramètres et recherchez la fonction liée au problème rencontré.",
+      "Pour le Wi-Fi, consultez Paramètres puis Connexions puis Wi-Fi.",
+      "Pour la batterie, consultez Paramètres puis Batterie.",
+      "Pour les mises à jour, ouvrez Paramètres puis Mise à jour du logiciel.",
+      "En cas de blocage, essayez un redémarrage forcé adapté à votre modèle.",
+      "Vérifiez les instructions spécifiques à votre version du système avant toute opération importante."
+    ];
+  }
+
+  // GUIDE TECNO
+  else if (brand.toLowerCase() === "tecno") {
+    guide.status = "CONSEILS TECNO";
+    guide.solutions = [
+      "Ouvrez les paramètres du téléphone et recherchez Batterie pour vérifier la consommation.",
+      "Vérifiez les applications récemment installées si le téléphone est devenu lent.",
+      "Pour le Wi-Fi, désactivez puis réactivez la connexion et vérifiez votre routeur.",
+      "Vérifiez les mises à jour disponibles dans les paramètres système.",
+      "Si le téléphone se bloque, essayez un redémarrage normal ou la combinaison de touches prévue pour votre modèle.",
+      "Avant une réinitialisation, sauvegardez vos données personnelles."
+    ];
+  }
+
+  // GUIDE INFINIX
+  else if (brand.toLowerCase() === "infinix") {
+    guide.status = "CONSEILS INFINIX";
+    guide.solutions = [
+      "Consultez les paramètres Batterie pour identifier les applications énergivores.",
+      "Vérifiez l'espace disponible dans le stockage du téléphone.",
+      "Si le téléphone est lent, redémarrez-le et vérifiez les mises à jour.",
+      "Pour le Wi-Fi, vérifiez le réseau puis essayez de redémarrer le téléphone.",
+      "Pour les problèmes de charge, testez un câble et un chargeur compatibles.",
+      "Les menus et les procédures peuvent varier selon la version XOS et le modèle."
+    ];
+  }
+
+  // GUIDE XIAOMI
+  else if (brand.toLowerCase() === "xiaomi") {
+    guide.status = "CONSEILS XIAOMI";
+    guide.solutions = [
+      "Ouvrez les paramètres et vérifiez l'état de la batterie.",
+      "Si le téléphone est lent, vérifiez le stockage et les applications en arrière-plan.",
+      "Pour le Wi-Fi, vérifiez la connexion et redémarrez le routeur si nécessaire.",
+      "Vérifiez les mises à jour système disponibles.",
+      "Si le téléphone se bloque, essayez de le redémarrer.",
+      "Les étapes peuvent varier entre MIUI, HyperOS et les différentes versions du modèle."
+    ];
+  }
+
+  // GUIDE ITEL
+  else if (brand.toLowerCase() === "itel") {
+    guide.status = "CONSEILS ITEL";
+    guide.solutions = [
+      "Vérifiez la charge et le câble USB avant de conclure à une panne de batterie.",
+      "Libérez de l'espace si le stockage est presque plein.",
+      "Redémarrez le téléphone si les applications se bloquent.",
+      "Vérifiez que le mode avion est désactivé si les connexions ne fonctionnent pas.",
+      "Consultez les paramètres pour rechercher les mises à jour disponibles.",
+      "Utilisez uniquement des accessoires de charge compatibles avec votre appareil."
+    ];
+  }
+
+  // GUIDE MOTOROLA
+  else if (brand.toLowerCase() === "motorola") {
+    guide.status = "CONSEILS MOTOROLA";
+    guide.solutions = [
+      "Redémarrez le téléphone si une application ou le système se bloque.",
+      "Consultez les paramètres Batterie pour analyser la consommation.",
+      "Vérifiez le stockage disponible si le téléphone est lent.",
+      "Pour le Wi-Fi, oubliez le réseau puis reconnectez-vous si nécessaire.",
+      "Vérifiez les mises à jour Android disponibles dans les paramètres système.",
+      "Les procédures de redémarrage forcé peuvent varier selon le modèle."
+    ];
+  }
+
+  // GUIDE HUAWEI
+  else if (brand.toLowerCase() === "huawei") {
+    guide.status = "CONSEILS HUAWEI";
+    guide.solutions = [
+      "Vérifiez les paramètres Batterie et les applications qui consomment de l'énergie.",
+      "Pour le Wi-Fi, vérifiez le réseau et redémarrez la connexion si nécessaire.",
+      "Libérez de l'espace de stockage si le téléphone devient lent.",
+      "Vérifiez les mises à jour et les outils système disponibles sur votre appareil.",
+      "Les fonctions et services peuvent varier selon le modèle et la version EMUI.",
+      "Sauvegardez vos données avant toute réinitialisation."
+    ];
+  }
+
+  // GUIDE OPPO
+  else if (brand.toLowerCase() === "oppo") {
+    guide.status = "CONSEILS OPPO";
+    guide.solutions = [
+      "Vérifiez la consommation de la batterie dans les paramètres.",
+      "Si le téléphone est lent, redémarrez-le et vérifiez le stockage.",
+      "Pour le Wi-Fi, vérifiez le réseau et essayez de reconnecter l'appareil.",
+      "Consultez les mises à jour ColorOS disponibles.",
+      "Utilisez un chargeur et un câble compatibles pour tester la charge.",
+      "Les paramètres peuvent varier selon la version de ColorOS."
+    ];
+  }
+
+  // GUIDE VIVO
+  else if (brand.toLowerCase() === "vivo") {
+    guide.status = "CONSEILS VIVO";
+    guide.solutions = [
+      "Vérifiez la consommation d'énergie dans les paramètres Batterie.",
+      "Si le téléphone est lent, vérifiez le stockage puis redémarrez l'appareil.",
+      "Pour le Wi-Fi, vérifiez le réseau et réactivez la connexion.",
+      "Consultez les mises à jour système disponibles.",
+      "Pour la charge, testez un câble et un chargeur compatibles.",
+      "Les menus peuvent varier selon le modèle et la version Funtouch OS."
+    ];
+  }
+
+  // GUIDE GOOGLE PIXEL
+  else if (brand.toLowerCase() === "google pixel") {
+    guide.status = "CONSEILS GOOGLE PIXEL";
+    guide.solutions = [
+      "Vérifiez l'état de la batterie dans les paramètres.",
+      "Si le téléphone est lent, redémarrez-le et vérifiez les mises à jour.",
+      "Pour le Wi-Fi, vérifiez le réseau puis reconnectez-vous.",
+      "Vérifiez l'espace disponible dans le stockage.",
+      "Consultez Paramètres puis Système puis Mise à jour du système.",
+      "Les procédures peuvent varier selon la génération du Pixel et la version Android."
+    ];
+  }
+
+  intro.textContent = guide.intro;
+  status.textContent = guide.status;
+  helpText.textContent = guide.help;
+
+  fillList(problems, guide.problems);
+  fillList(solutions, guide.solutions);
 </script>
-  
 
 </body>
 </html>
