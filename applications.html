@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Famous Déblocage : applications et raccourcis Android utiles.">
+  <meta name="description" content="Famous Déblocage : raccourcis Android, applications utiles et assistance FRP officielle.">
   <title>Applications utiles | Famous Déblocage</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,24 +14,43 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    .apps-hero{padding:65px 0 45px}
+    .apps-hero{padding:65px 0 35px}
     .apps-hero h1{font:700 clamp(38px,5vw,58px)/1.08 "Space Grotesk";letter-spacing:-.05em;margin:18px 0}
     .apps-hero h1 span{color:#4778e3}
     .apps-hero p{color:#737b86;max-width:690px}
+
     .notice{background:#f5f7fb;border:1px solid #e6ebf2;border-radius:12px;padding:17px 20px;font-size:12px;color:#626b78;margin:25px 0 32px}
-    .apps-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:75px}
-    .app-item{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid #e8ecf1;border-radius:12px;min-width:0}
+
+    .apps-section{margin:35px 0 65px}
+    .apps-section h2{font:700 24px "Space Grotesk";margin-bottom:8px}
+    .section-description{font-size:13px;color:#78818c;margin-bottom:20px}
+
+    .apps-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+    .app-item{display:flex;align-items:center;gap:13px;padding:16px;border:1px solid #e8ecf1;border-radius:12px;min-width:0;background:#fff}
     .app-emoji{width:43px;height:43px;border-radius:12px;background:#edf2ff;display:grid;place-items:center;font-size:20px;flex-shrink:0}
     .app-info{flex:1;min-width:0}
-    .app-info h3{font:600 15px "Space Grotesk";margin:0 0 3px}
-    .app-info p{font-size:11px;color:#78818c;margin:0}
-    .app-link{font-size:11px;font-weight:700;color:#4778e3;white-space:nowrap}
+    .app-info h3{font:600 15px "Space Grotesk";margin:0 0 4px}
+    .app-info p{font-size:11px;color:#78818c;margin:0;line-height:1.5}
+
+    .app-actions{display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+    .app-link{font-size:11px;font-weight:700;color:#4778e3;white-space:nowrap;text-decoration:none}
     .app-link:hover{text-decoration:underline}
+    .download-link{color:#16865a}
+
+    .frp-card{background:#f8f9fc;border:1px solid #e5eaf2;border-radius:14px;padding:22px;margin:20px 0}
+    .frp-card h3{font:700 18px "Space Grotesk";margin:0 0 10px}
+    .frp-card p,.frp-card li{font-size:13px;color:#626b78;line-height:1.7}
+    .frp-card ul{padding-left:20px}
+    .frp-button{display:inline-block;background:#4778e3;color:#fff;padding:11px 16px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;margin-top:8px}
+
+    .security-warning{background:#fff8ed;border:1px solid #f1dfbd;border-radius:12px;padding:17px;margin:20px 0;color:#76531c;font-size:12px;line-height:1.7}
+
     .apps-footer{border-top:1px solid #edf0f3;padding:25px 0 35px;font-size:12px;color:#7c8490}
+
     @media(max-width:650px){
       .apps-list{grid-template-columns:1fr}
       .apps-hero{padding-top:45px}
-      .app-item{padding:14px}
+      .app-item{padding:13px}
       .app-info h3{font-size:14px}
     }
   </style>
@@ -42,10 +61,10 @@
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="Famous Déblocage, accueil">
     <img
-  src="file_0000000062689212a2db777d9d415ee9.png"
-  alt="Logo Famous Déblocage"
-  class="site-logo"
->
+      src="file_0000000062689212a2db777d9d415ee9.png"
+      alt="Logo Famous Déblocage"
+      class="site-logo"
+    >
     <span>FAMOUS <b>DÉBLOCAGE</b></span>
   </a>
 
@@ -71,210 +90,370 @@
 
     <p>
       Accédez rapidement aux paramètres Android, aux applications
-      et aux outils utiles pour diagnostiquer et gérer votre téléphone.
+      utiles et aux outils de diagnostic de votre téléphone.
     </p>
 
     <div class="notice">
       <b>Important :</b>
-      Les raccourcis Android peuvent fonctionner différemment selon
-      le fabricant, la version Android et le navigateur utilisé.
-      Certains réglages nécessitent une application Android native.
-      Famous Déblocage ne contourne pas les protections antivol
-      ou les comptes personnels.
+      Certains raccourcis fonctionnent uniquement sur Android et peuvent
+      varier selon le fabricant et la version du système.
+      Les téléchargements proposés renvoient vers des boutiques ou
+      des pages officielles. Famous Déblocage ne contourne pas les
+      protections antivol ou les comptes personnels.
     </div>
   </section>
 
-  <section class="apps-list" aria-label="Applications et outils">
+  <!-- RACCOURCIS ANDROID -->
 
-    <article class="app-item">
-      <span class="app-emoji">🔓</span>
-      <div class="app-info">
-        <h3>Galaxy Store</h3>
-        <p>Boutique officielle Samsung Galaxy</p>
-      </div>
-      <a class="app-link" href="https://www.samsung.com/global/galaxy/apps/galaxy-store/" target="_blank" rel="noopener">Ouvrir ↗</a>
-    </article>
+  <section class="apps-section">
+    <h2>⚙️ Raccourcis Android</h2>
+    <p class="section-description">
+      Essayez d'ouvrir directement les réglages et fonctions de votre téléphone.
+    </p>
 
-    <article class="app-item">
-      <span class="app-emoji">🔍</span>
-      <div class="app-info">
-        <h3>Google Quick Search Box</h3>
-        <p>Recherche Google sur Android</p>
-      </div>
-      <a class="app-link" href="https://play.google.com/store/search?q=Google%20app&c=apps" target="_blank" rel="noopener">Play Store ↗</a>
-    </article>
+    <div class="apps-list">
 
-    <article class="app-item">
-      <span class="app-emoji">⚙️</span>
-      <div class="app-info">
-        <h3>Settings / Paramètres</h3>
-        <p>Ouvrir les paramètres du téléphone</p>
-      </div>
-      <a class="app-link" href="intent:#Intent;action=android.settings.SETTINGS;end">Ouvrir ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">⚙️</span>
+        <div class="app-info">
+          <h3>Settings / Paramètres</h3>
+          <p>Ouvrir les paramètres généraux du téléphone.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.settings.SETTINGS;end">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">📶</span>
-      <div class="app-info">
-        <h3>Wi-Fi Settings</h3>
-        <p>Paramètres de connexion Wi-Fi</p>
-      </div>
-      <a class="app-link" href="intent:#Intent;action=android.settings.WIFI_SETTINGS;end">Ouvrir ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">🔍</span>
+        <div class="app-info">
+          <h3>Quick Search Box</h3>
+          <p>Accéder à la recherche Google.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="https://www.google.com/">Ouvrir Google ↗</a>
+          <a class="app-link download-link" href="https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox" target="_blank" rel="noopener">Télécharger ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">🔵</span>
-      <div class="app-info">
-        <h3>Bluetooth Settings</h3>
-        <p>Paramètres Bluetooth</p>
-      </div>
-      <a class="app-link" href="intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end">Ouvrir ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">📶</span>
+        <div class="app-info">
+          <h3>Wi-Fi Settings</h3>
+          <p>Gérer les connexions Wi-Fi.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.settings.WIFI_SETTINGS;end">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">📷</span>
-      <div class="app-info">
-        <h3>QR Scan / Camera</h3>
-        <p>Essayer d'ouvrir l'appareil photo</p>
-      </div>
-      <a class="app-link" href="intent:#Intent;action=android.media.action.IMAGE_CAPTURE;end">Ouvrir ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">🔵</span>
+        <div class="app-info">
+          <h3>Bluetooth Settings</h3>
+          <p>Gérer les connexions Bluetooth.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">📦</span>
-      <div class="app-info">
-        <h3>Application Manager</h3>
-        <p>Gérer les applications installées</p>
-      </div>
-      <a class="app-link" href="intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end">Ouvrir ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">📷</span>
+        <div class="app-info">
+          <h3>QR Scan / Camera</h3>
+          <p>Essayer d'ouvrir l'appareil photo.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.media.action.IMAGE_CAPTURE;end">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">🔐</span>
-      <div class="app-info">
-        <h3>Screen Smart Lock</h3>
-        <p>Paramètres de sécurité Android</p>
-      </div>
-      <a class="app-link" href="intent:#Intent;action=android.settings.SECURITY_SETTINGS;end">Ouvrir ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">📦</span>
+        <div class="app-info">
+          <h3>Application Manager</h3>
+          <p>Gérer les applications installées.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">📁</span>
-      <div class="app-info">
-        <h3>Samsung My Files</h3>
-        <p>Gestionnaire de fichiers Samsung</p>
-      </div>
-      <a class="app-link" href="https://play.google.com/store/search?q=Samsung%20My%20Files&c=apps" target="_blank" rel="noopener">Play Store ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">🔐</span>
+        <div class="app-info">
+          <h3>Security Settings</h3>
+          <p>Consulter les réglages de sécurité.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.settings.SECURITY_SETTINGS;end">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">▶️</span>
-      <div class="app-info">
-        <h3>YouTube</h3>
-        <p>Application vidéo officielle</p>
-      </div>
-      <a class="app-link" href="https://play.google.com/store/apps/details?id=com.google.android.youtube" target="_blank" rel="noopener">Play Store ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">♿</span>
+        <div class="app-info">
+          <h3>Accessibility Settings</h3>
+          <p>Options d'accessibilité Android.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">🌐</span>
-      <div class="app-info">
-        <h3>Chrome</h3>
-        <p>Navigateur Google</p>
-      </div>
-      <a class="app-link" href="https://play.google.com/store/apps/details?id=com.android.chrome" target="_blank" rel="noopener">Play Store ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">🔋</span>
+        <div class="app-info">
+          <h3>Battery Settings</h3>
+          <p>Consulter les paramètres de batterie.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.settings.BATTERY_SAVER_SETTINGS;end">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">🔢</span>
-      <div class="app-info">
-        <h3>Calculator</h3>
-        <p>Calculatrice Android</p>
-      </div>
-      <a class="app-link" href="https://play.google.com/store/search?q=calculator&c=apps" target="_blank" rel="noopener">Play Store ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">💾</span>
+        <div class="app-info">
+          <h3>Storage Settings</h3>
+          <p>Consulter l'espace de stockage.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.settings.INTERNAL_STORAGE_SETTINGS;end">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">🌎</span>
-      <div class="app-info">
-        <h3>Samsung Internet</h3>
-        <p>Navigateur Samsung</p>
-      </div>
-      <a class="app-link" href="https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser" target="_blank" rel="noopener">Play Store ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">📱</span>
+        <div class="app-info">
+          <h3>Screen Smart Lock</h3>
+          <p>Consulter les options de verrouillage et de sécurité.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.settings.SECURITY_SETTINGS;end">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">🛡️</span>
-      <div class="app-info">
-        <h3>Alliance Shield</h3>
-        <p>Outil tiers de gestion Android</p>
-      </div>
-      <a class="app-link" href="https://play.google.com/store/search?q=Alliance%20Shield&c=apps" target="_blank" rel="noopener">Rechercher ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">🏠</span>
+        <div class="app-info">
+          <h3>Home Launcher</h3>
+          <p>Consulter les paramètres de l'écran d'accueil.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.settings.HOME_SETTINGS;end">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">⚙️</span>
-      <div class="app-info">
-        <h3>Android Hidden Settings</h3>
-        <p>Paramètres avancés Android</p>
-      </div>
-      <a class="app-link" href="intent:#Intent;action=android.settings.SETTINGS;end">Ouvrir ↗</a>
-    </article>
+    </div>
+  </section>
 
-    <article class="app-item">
-      <span class="app-emoji">👤</span>
-      <div class="app-info">
-        <h3>Login Account</h3>
-        <p>Récupération du compte Google</p>
-      </div>
-      <a class="app-link" href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">Récupérer ↗</a>
-    </article>
+  <!-- APPLICATIONS -->
 
-    <article class="app-item">
-      <span class="app-emoji">🏠</span>
-      <div class="app-info">
-        <h3>Home Launcher</h3>
-        <p>Applications d'écran d'accueil</p>
-      </div>
-      <a class="app-link" href="https://play.google.com/store/search?q=android%20launcher&c=apps" target="_blank" rel="noopener">Rechercher ↗</a>
-    </article>
+  <section class="apps-section">
+    <h2>📲 Applications utiles</h2>
+    <p class="section-description">
+      Ouvrez les applications ou consultez leurs pages de téléchargement.
+    </p>
 
-    <article class="app-item">
-      <span class="app-emoji">📞</span>
-      <div class="app-info">
-        <h3>*#85# Tecno / Infinix</h3>
-        <p>Code de service non universel</p>
-      </div>
-      <a class="app-link" href="https://www.tecno-mobile.com/" target="_blank" rel="noopener">Site TECNO ↗</a>
-    </article>
+    <div class="apps-list">
 
-    <article class="app-item">
-      <span class="app-emoji">🔋</span>
-      <div class="app-info">
-        <h3>Battery Settings</h3>
-        <p>Paramètres de batterie</p>
-      </div>
-      <a class="app-link" href="intent:#Intent;action=android.settings.BATTERY_SAVER_SETTINGS;end">Ouvrir ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">🏬</span>
+        <div class="app-info">
+          <h3>Galaxy Store</h3>
+          <p>Boutique officielle Samsung Galaxy.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="https://www.samsung.com/global/galaxy/apps/galaxy-store/" target="_blank" rel="noopener">Ouvrir ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">♿</span>
-      <div class="app-info">
-        <h3>Accessibility Settings</h3>
-        <p>Options d'accessibilité Android</p>
-      </div>
-      <a class="app-link" href="intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end">Ouvrir ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">📁</span>
+        <div class="app-info">
+          <h3>Samsung My Files</h3>
+          <p>Gestionnaire de fichiers Samsung.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="intent:#Intent;action=android.intent.action.VIEW;end">Ouvrir ↗</a>
+          <a class="app-link download-link" href="https://play.google.com/store/search?q=Samsung%20My%20Files&c=apps" target="_blank" rel="noopener">Rechercher ↗</a>
+        </div>
+      </article>
 
-    <article class="app-item">
-      <span class="app-emoji">💾</span>
-      <div class="app-info">
-        <h3>Storage Settings</h3>
-        <p>Stockage et espace disponible</p>
-      </div>
-      <a class="app-link" href="intent:#Intent;action=android.settings.INTERNAL_STORAGE_SETTINGS;end">Ouvrir ↗</a>
-    </article>
+      <article class="app-item">
+        <span class="app-emoji">▶️</span>
+        <div class="app-info">
+          <h3>YouTube</h3>
+          <p>Application vidéo officielle.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="https://www.youtube.com/">Ouvrir ↗</a>
+          <a class="app-link download-link" href="https://play.google.com/store/apps/details?id=com.google.android.youtube" target="_blank" rel="noopener">Télécharger ↗</a>
+        </div>
+      </article>
 
+      <article class="app-item">
+        <span class="app-emoji">🌐</span>
+        <div class="app-info">
+          <h3>Google Chrome</h3>
+          <p>Navigateur Internet Google.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="https://www.google.com/chrome/">Ouvrir ↗</a>
+          <a class="app-link download-link" href="https://play.google.com/store/apps/details?id=com.android.chrome" target="_blank" rel="noopener">Télécharger ↗</a>
+        </div>
+      </article>
+
+      <article class="app-item">
+        <span class="app-emoji">🔢</span>
+        <div class="app-info">
+          <h3>Calculator</h3>
+          <p>Calculatrice pour Android.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link download-link" href="https://play.google.com/store/search?q=Google%20Calculator&c=apps" target="_blank" rel="noopener">Télécharger ↗</a>
+        </div>
+      </article>
+
+      <article class="app-item">
+        <span class="app-emoji">🌎</span>
+        <div class="app-info">
+          <h3>Samsung Internet</h3>
+          <p>Navigateur Internet Samsung.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link download-link" href="https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser" target="_blank" rel="noopener">Télécharger ↗</a>
+        </div>
+      </article>
+
+      <article class="app-item">
+        <span class="app-emoji">🚀</span>
+        <div class="app-info">
+          <h3>Activity Launcher</h3>
+          <p>Outil pour explorer les activités disponibles des applications.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link download-link" href="https://play.google.com/store/search?q=Activity%20Launcher&c=apps" target="_blank" rel="noopener">Rechercher ↗</a>
+        </div>
+      </article>
+
+      <article class="app-item">
+        <span class="app-emoji">📂</span>
+        <div class="app-info">
+          <h3>Files by Google</h3>
+          <p>Gérer les fichiers et libérer de l'espace.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link download-link" href="https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.files" target="_blank" rel="noopener">Télécharger ↗</a>
+        </div>
+      </article>
+
+      <article class="app-item">
+        <span class="app-emoji">🔄</span>
+        <div class="app-info">
+          <h3>Samsung Smart Switch</h3>
+          <p>Transférer les données vers un téléphone Samsung.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="https://www.samsung.com/apps/smart-switch/" target="_blank" rel="noopener">Site officiel ↗</a>
+          <a class="app-link download-link" href="https://play.google.com/store/search?q=Samsung%20Smart%20Switch&c=apps" target="_blank" rel="noopener">Télécharger ↗</a>
+        </div>
+      </article>
+
+      <article class="app-item">
+        <span class="app-emoji">📲</span>
+        <div class="app-info">
+          <h3>Phone Clone</h3>
+          <p>Transférer des données entre téléphones compatibles.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link download-link" href="https://play.google.com/store/search?q=Phone%20Clone&c=apps" target="_blank" rel="noopener">Rechercher ↗</a>
+        </div>
+      </article>
+
+      <article class="app-item">
+        <span class="app-emoji">🦊</span>
+        <div class="app-info">
+          <h3>Firefox Browser</h3>
+          <p>Navigateur Internet alternatif.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="https://www.mozilla.org/firefox/mobile/" target="_blank" rel="noopener">Site officiel ↗</a>
+          <a class="app-link download-link" href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener">Télécharger ↗</a>
+        </div>
+      </article>
+
+      <article class="app-item">
+        <span class="app-emoji">✨</span>
+        <div class="app-info">
+          <h3>Nova Launcher</h3>
+          <p>Personnaliser l'écran d'accueil Android.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link download-link" href="https://play.google.com/store/search?q=Nova%20Launcher&c=apps" target="_blank" rel="noopener">Rechercher ↗</a>
+        </div>
+      </article>
+
+      <article class="app-item">
+        <span class="app-emoji">🔎</span>
+        <div class="app-info">
+          <h3>Google App</h3>
+          <p>Recherche, assistant et services Google.</p>
+        </div>
+        <div class="app-actions">
+          <a class="app-link" href="https://www.google.com/">Ouvrir ↗</a>
+          <a class="app-link download-link" href="https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox" target="_blank" rel="noopener">Télécharger ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- COMPTE GOOGLE ET FRP -->
+
+  <section class="apps-section">
+    <h2>🔐 Comprendre le FRP</h2>
+    <p class="section-description">
+      Informations et assistance pour les appareils Android protégés par Google.
+    </p>
+
+    <div class="frp-card">
+      <h3>Qu'est-ce que le FRP Bypass ?</h3>
+
+      <p>
+        FRP signifie Factory Reset Protection. C'est une protection
+        antivol intégrée à Android. Après une réinitialisation,
+        elle peut demander le compte Google précédemment associé
+        à l'appareil pour confirmer que son propriétaire est autorisé
+        à le configurer.
+      </p>
+
+      <h3>Que faire si vous avez oublié votre compte ?</h3>
+
+      <ul>
+        <li>Essayez de retrouver l'adresse Gmail utilisée sur le téléphone.</li>
+        <li>Récupérez votre mot de passe avec le service officiel Google.</li>
+        <li>Suivez les instructions de vérification de votre identité.</li>
+        <li>Si nécessaire, contactez le fabricant ou un réparateur agréé avec une preuve d'achat.</li>
+      </ul>
+
+      <a class="frp-button" href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">
+        Récupérer mon compte Google ↗
+      </a>
+    </div>
+
+    <div class="security-warning">
+      <b>⚠️ Note de sécurité et de fiabilité</b><br>
+      Les fichiers APK et outils de contournement FRP provenant de sites
+      inconnus peuvent contenir des logiciels malveillants ou des logiciels
+      espions. Ils peuvent aussi ne pas fonctionner sur les versions récentes
+      d'Android. Famous Déblocage ne distribue pas de fichiers destinés à
+      contourner FRP, désactiver Knox, MDM ou les services de sécurité Google.
+      Utilisez les méthodes officielles et uniquement les appareils que vous
+      possédez ou que vous êtes autorisé à réparer.
+    </div>
   </section>
 
   <div class="apps-footer">
@@ -284,7 +463,27 @@
 
 </main>
 
-<script src="script.js"></script>
+<!-- Menu mobile : script indépendant pour cette page -->
+<script>
+  const menuToggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#navigation");
+
+  if (menuToggle && nav) {
+    menuToggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.textContent = open ? "✕" : "☰";
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+  }
+</script>
 
 </body>
 </html>
