@@ -391,6 +391,54 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
+  // GUIDE SAMSUNG GALAXY A15 5G
+  else if (
+    normalizedBrand === "samsung" &&
+    (
+      (normalizedModel.includes("galaxy a15") &&
+       normalizedModel.includes("5g")) ||
+      normalizedModel.includes("sm-a156")
+    )
+  ) {
+    guide = {
+      status: "GUIDE TECHNIQUE SAMSUNG GALAXY A15 5G",
+
+      intro: "Fiche technique et assistance pour le Samsung Galaxy A15 5G (SM-A156).",
+
+      problems: [
+        "Le téléphone ne s'allume pas ou reste bloqué au démarrage.",
+        "La batterie se décharge rapidement.",
+        "Le téléphone ne charge pas correctement.",
+        "Le réseau 5G, 4G ou la carte SIM ne fonctionne pas.",
+        "Le Wi-Fi ou le Bluetooth présente des problèmes.",
+        "L'écran tactile ne répond pas correctement.",
+        "Le téléphone devient lent ou manque d'espace.",
+        "La caméra affiche une erreur.",
+        "Une mise à jour Android échoue."
+      ],
+
+      solutions: [
+        "CHIPSET : MediaTek Dimensity 6100+ (MT6835). Vérifiez la référence SM-A156 avant toute intervention logicielle.",
+        "ÉCRAN : Super AMOLED de 6,5 pouces, résolution 1080 x 2340, fréquence jusqu'à 90 Hz.",
+        "MÉMOIRE : RAM et stockage variables selon la version et le marché.",
+        "BATTERIE : capacité de 5 000 mAh. Vérifiez la consommation dans Paramètres > Batterie.",
+        "CHARGE : charge filaire jusqu'à 25 W. Utilisez un chargeur et un câble compatibles.",
+        "RÉSEAU : vérifiez la carte SIM, le mode réseau, la couverture de l'opérateur et les paramètres mobiles.",
+        "WI-FI : redémarrez le routeur et le téléphone. Vérifiez les paramètres réseau.",
+        "ÉCRAN TACTILE : nettoyez l'écran, vérifiez la protection et redémarrez l'appareil.",
+        "STOCKAGE : contrôlez l'espace disponible et sauvegardez les fichiers avant de supprimer des données.",
+        "CAMÉRA : vérifiez les autorisations, le cache de l'application et les mises à jour.",
+        "LOGICIEL : recherchez les mises à jour officielles dans Paramètres > Mise à jour du logiciel.",
+        "RECOVERY MODE : environnement de maintenance Android. Certaines opérations peuvent effacer les données.",
+        "DOWNLOAD MODE : mode de service Samsung utilisé pour certaines opérations officielles.",
+        "FIRMWARE : utilisez uniquement un firmware correspondant à la référence exacte SM-A156 et à sa région.",
+        "SÉCURITÉ : privilégiez les méthodes officielles de récupération de compte et de protection de l'appareil."
+      ],
+
+      help: "Pour une assistance, communiquez la référence exacte SM-A156, la version logicielle et la description de la panne à Famous Déblocage."
+    };
+  }
+
   // GUIDE SAMSUNG
   else if (normalizedBrand === "samsung") {
     guide.status = "CONSEILS SAMSUNG";
