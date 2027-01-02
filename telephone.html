@@ -515,6 +515,49 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
   }
 
+  
+  // CHAPIT 2 — CHIPSETS ET MODES TECHNIQUES
+  const chipsetInfo = {
+    samsung:
+      "CHIPSET : selon la référence exacte, Samsung utilise notamment Exynos ou Qualcomm Snapdragon. MODES : Recovery sert à la maintenance système ; Download est un mode de service Samsung. Les modes disponibles varient selon le modèle.",
+
+    tecno:
+      "CHIPSET : de nombreux modèles Tecno utilisent MediaTek (MTK), mais cela dépend de la référence. MODES : Recovery permet la maintenance Android ; Meta Mode est un mode de service présent sur certains appareils MediaTek.",
+
+    infinix:
+      "CHIPSET : plusieurs modèles Infinix utilisent MediaTek (MTK), mais la puce varie selon la gamme. MODES : Recovery et Meta Mode peuvent être disponibles selon le modèle.",
+
+    itel:
+      "CHIPSET : les appareils itel peuvent utiliser MediaTek ou Unisoc (SPD), selon le modèle. MODES : Recovery et les modes de service dépendent de la plateforme installée.",
+
+    xiaomi:
+      "CHIPSET : Xiaomi utilise Qualcomm Snapdragon ou MediaTek selon la série. MODES : Fastboot est disponible sur de nombreux modèles ; EDL est un mode de service Qualcomm soumis à des restrictions d'accès.",
+
+    motorola:
+      "CHIPSET : Motorola utilise différentes plateformes Qualcomm ou MediaTek selon la génération. MODES : Recovery et Fastboot sont présents sur de nombreux appareils, avec des différences selon le modèle.",
+
+    huawei:
+      "CHIPSET : Huawei utilise notamment Kirin, ainsi que d'autres plateformes selon la génération. MODES : les options Recovery et de maintenance varient selon le modèle et la version EMUI.",
+
+    oppo:
+      "CHIPSET : Oppo utilise Qualcomm Snapdragon ou MediaTek selon la gamme. MODES : Recovery et les modes de service dépendent du modèle et de la version ColorOS.",
+
+    vivo:
+      "CHIPSET : Vivo utilise Qualcomm Snapdragon ou MediaTek selon la série. MODES : Recovery et les options de maintenance varient selon le modèle et la version Funtouch OS.",
+
+    "google pixel":
+      "CHIPSET : les générations Pixel utilisent Google Tensor ou, pour certains anciens modèles, Qualcomm Snapdragon. MODES : Recovery et Fastboot servent à la maintenance autorisée du système."
+  };
+
+  const chipsetKey =
+    normalizedBrand === "google" || normalizedBrand === "pixel"
+      ? "google pixel"
+      : normalizedBrand;
+
+  if (chipsetInfo[chipsetKey]) {
+    guide.solutions.push(chipsetInfo[chipsetKey]);
+  }
+
   // AFFICHAGE FINAL
   intro.textContent = guide.intro;
   status.textContent = guide.status;
