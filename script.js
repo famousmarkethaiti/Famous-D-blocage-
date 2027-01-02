@@ -1,35 +1,59 @@
+// Navigation mobile
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector("#navigation");
-menuToggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.textContent = open ? "✕" : "☰";
-});
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.textContent = "☰";
-}));
 
-const search = document.querySelector("#guideSearch");
-const cards = [...document.querySelectorAll(".guide-card")];
-const count = document.querySelector("#resultCount");
-const noResults = document.querySelector("#noResults");
-search.addEventListener("input", () => {
-  const term = search.value.trim().toLocaleLowerCase("fr");
-  let visible = 0;
-  cards.forEach(card => {
-    const text = (card.innerText + " " + card.dataset.tags).toLocaleLowerCase("fr");
-    const match = text.includes(term);
-    card.hidden = !match;
-    if (match) visible++;
+if (menuToggle && nav) {
+  menuToggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.textContent = open ? "✕" : "☰";
   });
-  count.textContent = `${visible} guide${visible > 1 ? "s" : ""}`;
-  noResults.hidden = visible !== 0;
-});
-document.querySelector("#year").textContent = new Date().getFullYear();
 
-// Smooth reveal for content cards, with a graceful fallback for older browsers.
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+  });
+}
+
+// Recherche des tutoriels
+const guideSearch = document.querySelector("#guideSearch");
+const guideCards = [...document.querySelectorAll(".guide-card")];
+const guideCount = document.querySelector("#resultCount");
+const noGuideResults = document.querySelector("#noResults");
+
+if (guideSearch && guideCards.length) {
+  guideSearch.addEventListener("input", () => {
+    const term = guideSearch.value.trim().toLocaleLowerCase("fr");
+    let visible = 0;
+
+    guideCards.forEach(card => {
+      const tags = card.dataset.tags || "";
+      const content = (card.innerText + " " + tags).toLocaleLowerCase("fr");
+      const matches = content.includes(term);
+
+      card.hidden = !matches;
+      if (matches) visible++;
+    });
+
+    if (guideCount) {
+      guideCount.textContent = `${visible} guide${visible > 1 ? "s" : ""}`;
+    }
+    if (noGuideResults) {
+      noGuideResults.hidden = visible !== 0;
+    }
+  });
+}
+
+// Année du pied de page
+const yearElement = document.querySelector("#year");
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+// Apparition progressive des cartes
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -39,40 +63,34 @@ if ("IntersectionObserver" in window) {
       }
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll(".guide-card, .step").forEach(el => {
-    el.classList.add("reveal");
-    observer.observe(el);
+
+  document.querySelectorAll(".guide-card, .step").forEach(element => {
+    element.classList.add("reveal");
+    observer.observe(element);
   });
 }
-// FAMOUS DÉBLOCAGE - PHONE SEARCH
+
+// Recherche par marque et modèle de téléphone
 const phoneSearchInput = document.querySelector("#phoneSearchInput");
 const phoneBrandCards = document.querySelectorAll(".phone-brand");
 
 if (phoneSearchInput && phoneBrandCards.length) {
-
   phoneSearchInput.addEventListener("input", () => {
-    const search = phoneSearchInput.value
-      .toLowerCase()
-      .trim();
+    const term = phoneSearchInput.value.trim().toLocaleLowerCase("fr");
 
     phoneBrandCards.forEach(card => {
-      const brand = card.dataset.brand.toLowerCase();
-      const models = card.dataset.models.toLowerCase();
-
-      const matches =
-        brand.includes(search) ||
-        models.includes(search);
-
-      card.hidden = !matches;
+      const brand = (card.dataset.brand || "").toLocaleLowerCase("fr");
+      const models = (card.dataset.models || "").toLocaleLowerCase("fr");
+      card.hidden = !(brand.includes(term) || models.includes(term));
     });
   });
 
   phoneBrandCards.forEach(card => {
-  card.addEventListener("click", () => {
-    const brand = card.dataset.brand;
-
-    window.location.href =
-      "modeles.html?brand=" + encodeURIComponent(brand);
+    card.addEventListener("click", () => {
+      const brand = card.dataset.brand;
+      if (brand) {
+        window.location.href = "modeles.html?brand=" + encodeURIComponent(brand);
+      }
+    });
   });
-});
 }
