@@ -341,35 +341,55 @@ document.addEventListener("DOMContentLoaded", function () {
   // IDENTIFICATION DU TÉLÉPHONE
   const key = normalizedBrand + " " + normalizedModel;
 
-  // GUIDE SAMSUNG GALAXY A15
+  
+  // GUIDE SAMSUNG GALAXY A15 4G
   if (
     normalizedBrand === "samsung" &&
-    normalizedModel.includes("galaxy a15")
+    (
+      normalizedModel.includes("galaxy a15") ||
+      normalizedModel.includes("sm-a155")
+    ) &&
+    !normalizedModel.includes("5g")
   ) {
     guide = {
-      status: "GUIDE SAMSUNG GALAXY A15",
-      intro: "Conseils de dépannage pour le Samsung Galaxy A15.",
+      status: "GUIDE TECHNIQUE SAMSUNG GALAXY A15 4G",
+
+      intro: "Fiche technique et assistance pour le Samsung Galaxy A15 4G (SM-A155).",
 
       problems: [
-        "Le Galaxy A15 ne se charge pas correctement.",
-        "La batterie se décharge rapidement.",
-        "Le Wi-Fi ne se connecte pas.",
-        "Le téléphone devient lent ou ne répond plus.",
-        "La charge rapide ne semble pas fonctionner."
+        "Le téléphone ne s'allume pas ou reste bloqué au démarrage.",
+        "La batterie se décharge rapidement ou chauffe anormalement.",
+        "Le téléphone ne charge pas ou la charge rapide ne fonctionne pas.",
+        "Le réseau mobile ou la carte SIM n'est pas détecté.",
+        "Le Wi-Fi ou le Bluetooth ne fonctionne pas correctement.",
+        "L'écran tactile répond mal ou reste figé.",
+        "Le téléphone devient lent ou manque d'espace de stockage.",
+        "La caméra ne s'ouvre pas ou affiche une erreur.",
+        "Une mise à jour logicielle échoue."
       ],
 
       solutions: [
-        "CHARGE : vérifiez le câble USB-C, le chargeur compatible et la prise électrique. Examinez le port de charge sans utiliser d'objet métallique.",
-        "BATTERIE : ouvrez Paramètres puis Batterie pour consulter l'utilisation de l'énergie par application.",
-        "WI-FI : ouvrez Paramètres, Connexions puis Wi-Fi. Vérifiez que le Wi-Fi est activé et que le réseau fonctionne.",
-        "TÉLÉPHONE BLOQUÉ : essayez de maintenir simultanément Marche/Arrêt et Volume bas pendant plusieurs secondes pour forcer un redémarrage.",
-        "CHARGE RAPIDE : vérifiez dans les paramètres Batterie si l'option est disponible et activée.",
-        "MISE À JOUR : ouvrez Paramètres puis Mise à jour du logiciel et vérifiez les mises à jour disponibles."
+        "CHIPSET : MediaTek Helio G99 (MT6789). Vérifiez toujours la référence exacte SM-A155 avant de sélectionner un firmware ou un outil technique.",
+        "ÉCRAN : écran Super AMOLED de 6,5 pouces, résolution Full HD+.",
+        "MÉMOIRE : configurations RAM et stockage variables selon la version et le marché.",
+        "BATTERIE : capacité typique de 5 000 mAh. Vérifiez l'utilisation dans Paramètres > Batterie.",
+        "CHARGE : charge filaire jusqu'à 25 W. Testez avec un adaptateur et un câble compatibles.",
+        "RÉSEAU : vérifiez le mode avion, la carte SIM, la couverture réseau et les paramètres de réseau mobile.",
+        "WI-FI : redémarrez le routeur et le téléphone. Si nécessaire, réinitialisez les paramètres réseau.",
+        "ÉCRAN TACTILE : nettoyez l'écran, retirez temporairement la protection et redémarrez le téléphone.",
+        "STOCKAGE : vérifiez l'espace disponible et supprimez uniquement les fichiers inutiles après sauvegarde.",
+        "CAMÉRA : vérifiez les autorisations de l'application, videz son cache et installez les mises à jour officielles.",
+        "LOGICIEL : recherchez les mises à jour dans Paramètres > Mise à jour du logiciel.",
+        "RECOVERY MODE : environnement de maintenance Android. Certaines opérations peuvent effacer les données.",
+        "DOWNLOAD MODE : mode de service Samsung utilisé dans certaines opérations officielles de maintenance.",
+        "FIRMWARE : utilisez uniquement un firmware correspondant exactement à la référence SM-A155 et à la région de l'appareil.",
+        "SÉCURITÉ : utilisez les procédures officielles de récupération du compte et ne tentez pas de contourner les protections antivol."
       ],
 
-      help: "Si ces vérifications ne résolvent pas le problème de votre Galaxy A15, contactez Famous Déblocage pour obtenir une assistance."
+      help: "Si le problème persiste, contactez Famous Déblocage avec la référence exacte du téléphone, la version logicielle et une description de la panne."
     };
   }
+
 
   // GUIDE SAMSUNG
   else if (normalizedBrand === "samsung") {
