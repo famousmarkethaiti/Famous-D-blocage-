@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15171b">
+<meta name="description" content="Diagnostic, assistance smartphone et formation technique Famous Déblocage.">
+<title>Assistance smartphone | Famous Déblocage</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.phone-detail{max-width:1050px;margin:auto;padding:30px 18px 65px}
+.detail-back{display:inline-block;color:#4778e3;font-weight:700;margin-bottom:20px;text-decoration:none}
+.detail-hero{background:linear-gradient(135deg,#15171b,#252b36);color:#fff;padding:28px;border-radius:18px;margin-bottom:20px;border:1px solid #343b48}
+.detail-hero h1{font-size:clamp(27px,5vw,40px);margin:12px 0}
+.detail-hero p{color:#c5c9d0;line-height:1.8}
+.detail-card,.chapter{background:#fff;border:1px solid #e9edf2;border-radius:15px;padding:21px;margin-bottom:17px;box-shadow:0 5px 18px rgba(20,30,45,.04)}
+.detail-card h2,.chapter h3{font-size:19px;margin:0 0 13px}
+.detail-card p,.detail-card li,.chapter p,.chapter li{color:#626b78;font-size:14px;line-height:1.8}
+.detail-card ul,.detail-card ol,.chapter ul{padding-left:23px}
+.detail-card li,.chapter li{margin-bottom:8px}
+.status{font-size:11px;font-weight:800;letter-spacing:.12em;color:#4778e3;margin-bottom:9px}
+.spec-grid,.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.spec{background:#f5f7fa;border-radius:10px;padding:13px}
+.spec small{display:block;color:#77808d;font-size:11px;margin-bottom:5px}
+.spec strong{font-size:14px;color:#222b38}
+.field{display:block;font-size:13px;font-weight:700;color:#394454;margin:12px 0 6px}
+.field input,.field select,.field textarea{display:block;width:100%;padding:12px;border:1px solid #dce2e9;border-radius:9px;font:14px inherit;background:#fff;color:#222}
+.field textarea{min-height:90px;resize:vertical}
+.check-grid label{display:flex;gap:9px;align-items:flex-start;padding:12px;background:#f6f8fb;border-radius:9px;font-size:13px;line-height:1.5;color:#394454}
+.check-grid input{margin-top:2px;accent-color:#4778e3}
+.action-button,.help-button{display:inline-block;border:0;background:#4778e3;color:#fff;padding:12px 17px;border-radius:9px;text-decoration:none;font-weight:700;margin-top:12px;cursor:pointer}
+.secondary-button{background:#242a34}
+.notice{background:#fff8e8;border-left:4px solid #e5a52b;padding:14px;border-radius:8px;color:#73551c;font-size:13px;line-height:1.7;margin-top:14px}
+.training-heading{margin:34px 0 17px}
+.training-heading h2{font-size:clamp(23px,4vw,31px);margin:8px 0}
+.training-heading p{color:#626b78;line-height:1.7}
+.chapter-number{font-size:11px;font-weight:800;letter-spacing:.12em;color:#4778e3}
+.result{font-size:13px;color:#286344;background:#edf8f1;border-radius:9px;padding:12px;margin-top:12px;display:none}
+@media(max-width:600px){.phone-detail{padding:22px 13px 45px}.detail-hero,.detail-card,.chapter{padding:17px}.spec-grid,.check-grid{grid-template-columns:1fr}}
+@media print{.site-header,.detail-back,.help-button,.action-button,.training-heading{display:none!important}.phone-detail{max-width:none;padding:0}.detail-card,.chapter{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="index.html">
+<img src="file_0000000062689212a2db777d9d415ee9.png" alt="Logo Famous Déblocage" class="site-logo">
+<span>FAMOUS <b>DÉBLOCAGE</b></span>
+</a>
+<a href="index.html">Accueil ↗</a>
+</header>
+
+<main class="phone-detail">
+<a href="javascript:history.back()" class="detail-back">← Retour aux modèles</a>
+
+<section class="detail-hero">
+<div class="eyebrow">ASSISTANCE • DIAGNOSTIC • RÉPARATION</div>
+<h1 id="phoneTitle">Votre téléphone</h1>
+<p id="phoneIntro">Guide technique et diagnostic pour votre appareil.</p>
+</section>
+
+<section class="detail-card">
+<div class="status">IDENTIFICATION DE L'APPAREIL</div>
+<h2>📱 Informations techniques</h2>
+<div class="spec-grid">
+<div class="spec"><small>MARQUE</small><strong id="specBrand">—</strong></div>
+<div class="spec"><small>MODÈLE COMMERCIAL</small><strong id="specModel">—</strong></div>
+<div class="spec"><small>RÉFÉRENCE EXACTE</small><strong id="specCode">À confirmer</strong></div>
+<div class="spec"><small>PLATEFORME / CHIPSET</small><strong id="specChipset">À vérifier selon variante</strong></div>
+<div class="spec"><small>SYSTÈME</small><strong id="specOS">Version à confirmer</strong></div>
+<div class="spec"><small>RÉSEAU</small><strong id="specNetwork">Selon variante et opérateur</strong></div>
+</div>
+<p id="specNote" class="notice">Les caractéristiques peuvent varier selon la référence, le pays et la version matérielle. Vérifiez l'étiquette de l'appareil ou Paramètres → À propos du téléphone avant toute intervention.</p>
+</section>
+
+<section class="detail-card">
+<div class="status" id="guideStatus">GUIDE TECHNIQUE</div>
+<h2>🔧 Problèmes courants</h2>
+<ul id="problemList"></ul>
+</section>
+
+<section class="detail-card">
+<h2>💡 Vérifications et solutions</h2>
+<ol id="solutionList"></ol>
+</section>
+
+<section class="detail-card" id="diagnostic">
+<div class="status">OUTIL D'ATELIER</div>
+<h2>🧪 Diagnostic interactif</h2>
+<p>Cochez les contrôles effectués. Cet outil aide à organiser le diagnostic ; il ne remplace pas les mesures d'un technicien qualifié.</p>
+<div class="check-grid" id="checkGrid">
+<label><input type="checkbox"> État visuel : écran, châssis et traces de choc</label>
+<label><input type="checkbox"> Port USB : saleté, corrosion ou jeu mécanique</label>
+<label><input type="checkbox"> Charge : câble, adaptateur et alimentation testés</label>
+<label><input type="checkbox"> Batterie : gonflement, chauffe ou décharge anormale</label>
+<label><input type="checkbox"> Démarrage : logo, redémarrage en boucle ou écran noir</label>
+<label><input type="checkbox"> Réseau : SIM, couverture et paramètres opérateur</label>
+<label><input type="checkbox"> Wi-Fi / Bluetooth : test de connexion effectué</label>
+<label><input type="checkbox"> Audio / caméra / capteurs : fonctions testées</label>
+</div>
+<div class="result" id="diagnosticResult" role="status"></div>
+<button type="button" class="action-button" id="countChecks">Évaluer les contrôles</button>
+<button type="button" class="action-button secondary-button" id="printReport">Imprimer la fiche</button>
+</section>
+
+<section class="detail-card">
+<div class="status">FICHE CLIENT / INTERVENTION</div>
+<h2>📝 Notes du technicien</h2>
+<label class="field">Référence exacte (ex. SM-A155F)
+<input id="deviceCode" type="text" placeholder="Saisir la référence inscrite sur l'appareil"></label>
+<label class="field">Version Android / système
+<input id="systemVersion" type="text" placeholder="Ex. Android 14, One UI..."></label>
+<label class="field">Symptômes signalés
+<textarea id="symptoms" placeholder="Décrire précisément la panne constatée..."></textarea></label>
+<label class="field">Tests et observations
+<textarea id="observations" placeholder="Noter les contrôles, résultats et pièces éventuellement suspectes..."></textarea></label>
+<p class="notice">Ne saisissez pas le mot de passe, le code PIN, les codes de récupération ou d'autres secrets du client dans cette fiche.</p>
+<button type="button" class="action-button" id="copyReport">Copier la fiche de diagnostic</button>
+<div class="result" id="copyResult" role="status"></div>
+</section>
+
+<section class="detail-card">
+<h2>🛠️ Assistance Famous Déblocage</h2>
+<p id="helpText">Pour une assistance, communiquez la référence exacte et la description de la panne.</p>
+<div class="notice">Avant une réinitialisation ou une opération firmware, sauvegardez les données lorsque c'est possible. Une intervention peut effacer les fichiers ou rendre l'appareil inutilisable. Travaillez uniquement avec l'autorisation du propriétaire.</div>
+<a href="#" id="helpButton" class="help-button">Demander de l'aide ↗</a>
+</section>
+
+<div class="training-heading" id="formation">
+<div class="eyebrow">APPRENTISSAGE • RÉPARATION • SÉCURITÉ</div>
+<h2>FORMATION TECHNIQUE COMPLÈTE</h2>
+<p>Neuf chapitres pour développer une méthode de travail professionnelle.</p>
+</div>
+
+<section class="chapter"><div class="chapter-number">CHAPITRE 01</div><h3>Introduction et types de déblocage</h3>
+<p>Identifier précisément la situation avant toute intervention : protection FRP, verrouillage d'écran, restriction opérateur, panne logicielle ou panne matérielle.</p>
+<ul><li><strong>FRP :</strong> protection Google après réinitialisation.</li><li><strong>Verrouillage d'écran :</strong> protection des données personnelles.</li><li><strong>SIM / réseau :</strong> restriction éventuellement appliquée par l'opérateur.</li><li><strong>Panne logicielle :</strong> démarrage en boucle, système instable ou mise à jour échouée.</li></ul>
+<p>Demander l'autorisation du propriétaire et expliquer les risques avant le travail.</p></section>
+
+<section class="chapter"><div class="chapter-number">CHAPITRE 02</div><h3>Chipsets et modes techniques</h3>
+<ul><li><strong>MediaTek :</strong> présent sur de nombreux appareils Android ; la puce exacte dépend de la référence.</li><li><strong>Qualcomm Snapdragon :</strong> plateforme utilisée sur plusieurs gammes Samsung, Xiaomi, Motorola, Oppo et Vivo.</li><li><strong>Exynos :</strong> plateforme de certains appareils Samsung.</li><li><strong>Unisoc :</strong> plateforme de certains modèles d'entrée de gamme.</li><li><strong>Google Tensor / Kirin :</strong> plateformes de certaines générations Pixel et Huawei.</li><li><strong>Recovery :</strong> environnement de maintenance Android.</li><li><strong>Fastboot :</strong> interface de maintenance de nombreux appareils Android.</li><li><strong>Download Mode :</strong> mode de service de plusieurs appareils Samsung.</li><li><strong>EDL / Meta Mode :</strong> modes spécifiques à certaines plateformes, avec accès soumis aux conditions du fabricant.</li></ul>
+<div class="notice">Ne choisissez jamais un firmware uniquement à partir du nom commercial. Vérifiez le code modèle, la variante matérielle et la région.</div></section>
+
+<section class="chapter"><div class="chapter-number">CHAPITRE 03</div><h3>Logiciels essentiels du technicien</h3>
+<ul><li><strong>ADB / Fastboot :</strong> diagnostic et maintenance autorisés.</li><li><strong>SP Flash Tool :</strong> maintenance de certains appareils MediaTek.</li><li><strong>QFIL / QPST :</strong> outils pour certains appareils Qualcomm.</li><li><strong>Odin :</strong> maintenance firmware Samsung.</li><li><strong>Outils sous licence :</strong> respecter les licences et les procédures officielles.</li></ul>
+<p>Installer les outils depuis leurs sources officielles et vérifier la compatibilité avant utilisation.</p></section>
+
+<section class="chapter"><div class="chapter-number">CHAPITRE 04</div><h3>Comprendre la protection FRP</h3>
+<p>FRP est une protection antivol qui peut demander le compte Google précédemment associé après une réinitialisation.</p>
+<ul><li>Le propriétaire peut récupérer son compte avec les procédures officielles Google.</li><li>Pour un appareil d'occasion, demander à l'ancien propriétaire de retirer correctement son compte.</li><li>Pour un appareil professionnel, contacter l'administrateur de l'organisation.</li><li>Avec une preuve d'achat, contacter le fabricant ou un centre agréé.</li></ul>
+<div class="notice">Ce guide ne fournit pas de méthode de contournement des protections antivol.</div></section>
+
+<section class="chapter"><div class="chapter-number">CHAPITRE 05</div><h3>Firmware et maintenance logicielle</h3>
+<ul><li>Confirmer la référence exacte, la région et la variante matérielle.</li><li>Utiliser un firmware provenant d'une source fiable et officielle.</li><li>Lire les prérequis et avertissements de l'éditeur.</li><li>Sauvegarder les données avant toute opération lorsque cela est possible.</li><li>Ne pas interrompre une opération de maintenance en cours.</li></ul>
+<p>Un firmware incorrect peut provoquer une perte de données ou rendre l'appareil inutilisable.</p></section>
+
+<section class="chapter"><div class="chapter-number">CHAPITRE 06</div><h3>Verrouillage d'écran : récupération légitime</h3>
+<p>Utiliser les procédures de récupération officielles du fabricant. Vérifier la sauvegarde avant d'envisager une réinitialisation d'usine, car les données locales peuvent être supprimées et la vérification du compte peut rester nécessaire.</p></section>
+
+<section class="chapter"><div class="chapter-number">CHAPITRE 07</div><h3>Verrouillage réseau et carte SIM</h3>
+<p>Confirmer qu'il s'agit d'un verrouillage opérateur et non d'une panne SIM, d'une absence de couverture ou d'un problème de configuration. Demander le désimlockage à l'opérateur d'origine selon ses conditions. Ne jamais modifier l'IMEI.</p></section>
+
+<section class="chapter"><div class="chapter-number">CHAPITRE 08</div><h3>Sauvegarde et sécurité</h3>
+<ul><li>Sauvegarder photos, contacts et documents.</li><li>Vérifier que la sauvegarde est terminée.</li><li>Éviter les logiciels inconnus et fichiers modifiés.</li><li>Maintenir les outils et pilotes à jour.</li><li>Ne jamais demander au client de communiquer ses mots de passe.</li></ul></section>
+
+<section class="chapter"><div class="chapter-number">CHAPITRE 09</div><h3>Équipement de base du technicien</h3>
+<ul><li>Ordinateur fiable et espace de stockage suffisant.</li><li>Câbles USB de qualité et accessoires compatibles.</li><li>Pilotes officiels et outils de diagnostic fiables.</li><li>Espace propre, éclairé et organisé.</li><li>Fiche de diagnostic, procédure de sauvegarde et autorisation du client.</li></ul>
+<p>Un bon technicien identifie la panne, vérifie la compatibilité, protège les données et explique les risques.</p></section>
+</main>
+
+<footer class="footer section-wrap"><div class="footer-bottom">
+<span>© <span id="year"></span> Famous Déblocage</span><span>Comprendre • Réparer • Protéger</span>
+</div></footer>
+
+<script>
+"use strict";
+document.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(location.search);
+  const brand = (params.get("brand") || "").trim();
+  const model = (params.get("model") || "").trim();
+  const b = brand.toLowerCase().replace(/\s+/g," ");
+  const m = model.toLowerCase().replace(/\s+/g," ");
+  const $ = id => document.getElementById(id);
+  $("year").textContent = new Date().getFullYear();
+
+  const commonProblems = [
+    "Le téléphone ne s'allume pas ou redémarre continuellement.",
+    "La batterie se décharge rapidement ou chauffe.",
+    "Le téléphone ne charge pas correctement.",
+    "Le réseau mobile, la SIM ou le Wi-Fi ne fonctionne pas.",
+    "L'écran tactile, la caméra ou le son présente une anomalie.",
+    "Le téléphone devient lent ou manque d'espace."
+  ];
+  const commonSolutions = [
+    "Tester une prise, un câble et un adaptateur compatibles connus comme fonctionnels.",
+    "Inspecter visuellement le port de charge sans y introduire d'objet métallique.",
+    "Redémarrer l'appareil et vérifier les mises à jour officielles.",
+    "Contrôler les paramètres réseau, la carte SIM et la couverture de l'opérateur.",
+    "Vérifier l'espace de stockage et les applications récemment installées.",
+    "Sauvegarder les données et demander un diagnostic matériel si la panne persiste."
+  ];
+  let guide = {status:"GUIDE GÉNÉRAL — RÉFÉRENCE À CONFIRMER",intro:"Conseils de diagnostic pour votre appareil.",problems:commonProblems,solutions:commonSolutions,chipset:"À confirmer avec le code modèle exact.",os:"Android / interface constructeur : version à confirmer.",help:"Envoyez la référence exacte et une description de la panne à Famous Déblocage."};
+
+  if (!brand || !model) {
+    $("phoneTitle").textContent = "Téléphone non identifié";
+    $("phoneIntro").textContent = "Sélectionnez une marque et un modèle depuis le catalogue.";
+    $("specNote").textContent = "Les paramètres brand et model sont nécessaires pour afficher un guide.";
+    $("helpButton").href = "modeles.html";
+    $("helpButton").textContent = "Retour au catalogue";
+    $("guideStatus").textContent = "INFORMATIONS MANQUANTES";
+    $("problemList").innerHTML = "<li>Marque ou modèle non transmis par le catalogue.</li>";
+    $("solutionList").innerHTML = "<li>Retournez au catalogue et sélectionnez votre appareil.</li>";
+    return;
+  }
+
+  if (b === "samsung" && (m.includes("galaxy a15") || m.includes("sm-a155")) && !m.includes("5g")) {
+    guide = {status:"GUIDE TECHNIQUE SAMSUNG GALAXY A15 4G",intro:"Assistance technique pour le Samsung Galaxy A15 4G. Confirmez la référence SM-A155 et sa variante régionale.",chipset:"MediaTek Helio G99 (MT6789) — confirmer SM-A155",os:"Android / One UI — version installée à vérifier",problems:commonProblems.concat(["La caméra affiche une erreur.","Une mise à jour système échoue."]),solutions:[
+      "CHIPSET : MediaTek Helio G99 (MT6789) pour la famille Galaxy A15 4G ; confirmer le code complet avant intervention.",
+      "ÉCRAN : Super AMOLED 6,5 pouces, Full HD+ ; vérifier tactile, luminosité et dommages physiques.",
+      "BATTERIE : capacité nominale 5 000 mAh ; analyser consommation et température.",
+      "CHARGE : prise en charge filaire jusqu'à 25 W ; tester câble et adaptateur compatibles.",
+      "RÉSEAU : contrôler SIM, couverture, mode réseau et paramètres opérateur.",
+      "LOGICIEL : vérifier les mises à jour depuis les paramètres Samsung.",
+      "RECOVERY / DOWNLOAD : modes de maintenance ; certaines opérations peuvent effacer les données.",
+      "FIRMWARE : vérifier le code SM-A155 complet, la région et la variante avant toute maintenance."
+    ],help:"Communiquez le code complet SM-A155, la version logicielle et les symptômes observés."};
+  } else if (b === "samsung" && ((m.includes("galaxy a15") && m.includes("5g")) || m.includes("sm-a156"))) {
+    guide = {status:"GUIDE TECHNIQUE SAMSUNG GALAXY A15 5G",intro:"Assistance technique pour le Samsung Galaxy A15 5G. Confirmez la référence SM-A156 et sa variante régionale.",chipset:"MediaTek Dimensity 6100+ — confirmer SM-A156",os:"Android / One UI — version installée à vérifier",problems:commonProblems.concat(["La connexion 5G ne fonctionne pas.","Une mise à jour système échoue."]),solutions:[
+      "CHIPSET : MediaTek Dimensity 6100+ pour la famille A15 5G ; confirmer le code complet.",
+      "ÉCRAN : Super AMOLED 6,5 pouces, Full HD+ jusqu'à 90 Hz.",
+      "BATTERIE : capacité nominale 5 000 mAh ; contrôler température et consommation.",
+      "CHARGE : charge filaire jusqu'à 25 W avec accessoires compatibles.",
+      "RÉSEAU : vérifier prise en charge des bandes locales, SIM, forfait et couverture 5G.",
+      "LOGICIEL : utiliser les mises à jour officielles Samsung.",
+      "RECOVERY / DOWNLOAD : modes de maintenance ; attention aux opérations qui effacent les données.",
+      "FIRMWARE : sélectionner uniquement un paquet correspondant au code SM-A156 complet et à sa région."
+    ],help:"Communiquez le code complet SM-A156, la version logicielle et les symptômes observés."};
+  } else {
+    const brandGuides = {
+      "samsung":["Exynos ou Qualcomm selon la référence","Android / One UI"],
+      "tecno":["MediaTek ou Unisoc selon la référence","Android / HiOS"],
+      "infinix":["MediaTek ou autre plateforme selon la référence","Android / XOS"],
+      "xiaomi":["Qualcomm ou MediaTek selon la référence","Android / MIUI ou HyperOS"],
+      "itel":["MediaTek ou Unisoc selon la référence","Android / interface itel"],
+      "motorola":["Qualcomm ou MediaTek selon la référence","Android"],
+      "huawei":["Kirin ou autre plateforme selon la génération","EMUI / HarmonyOS selon modèle"],
+      "oppo":["Qualcomm ou MediaTek selon la référence","Android / ColorOS"],
+      "vivo":["Qualcomm ou MediaTek selon la référence","Android / Funtouch OS"],
+      "google pixel":["Google Tensor ou Qualcomm selon génération","Android"]
+    };
+    const data = brandGuides[b] || brandGuides[b.replace("google","google pixel")];
+    if (data) { guide.chipset=data[0]; guide.os=data[1]; }
+    guide.status = "GUIDE " + brand.toUpperCase() + " — MODÈLE À IDENTIFIER";
+    guide.intro = "Guide de diagnostic pour " + brand + " " + model + ". Les caractéristiques exactes dépendent du code matériel.";
+    guide.solutions = [
+      "IDENTIFICATION : relevez le numéro de modèle complet dans Paramètres > À propos du téléphone ou sur l'étiquette.",
+      "CHIPSET : " + guide.chipset + ". Ne choisissez aucun firmware sans confirmer la référence.",
+      "SYSTÈME : " + guide.os + " ; relevez la version et le numéro de build installés.",
+      "CHARGE / BATTERIE : tester un chargeur et un câble compatibles ; inspecter le port et rechercher une chauffe anormale.",
+      "RÉSEAU : tester une SIM fonctionnelle, vérifier le mode avion, la couverture et les paramètres opérateur.",
+      "LOGICIEL : vérifier les mises à jour officielles et l'espace de stockage.",
+      "MODES TECHNIQUES : Recovery, Fastboot ou mode constructeur uniquement si le modèle les prend en charge ; consulter la documentation exacte.",
+      "FIRMWARE : vérifier la référence, la région et la révision matérielle avant toute opération."
+    ];
+  }
+
+  $("phoneTitle").textContent = brand + " " + model;
+  document.title = brand + " " + model + " | Famous Déblocage";
+  $("phoneIntro").textContent = guide.intro;
+  $("specBrand").textContent = brand;
+  $("specModel").textContent = model;
+  $("specChipset").textContent = guide.chipset;
+  $("specOS").textContent = guide.os;
+  $("specCode").textContent = "À confirmer sur l'appareil";
+  $("guideStatus").textContent = guide.status;
+  $("problemList").replaceChildren();
+  $("solutionList").replaceChildren();
+  guide.problems.forEach(x => {const li=document.createElement("li");li.textContent=x;$("problemList").appendChild(li);});
+  guide.solutions.forEach(x => {const li=document.createElement("li");li.textContent=x;$("solutionList").appendChild(li);});
+  $("helpText").textContent = guide.help;
+  $("helpButton").href = "mailto:pfredelin6@gmail.com?subject=" + encodeURIComponent("Assistance " + brand + " " + model) + "&body=" + encodeURIComponent("Bonjour Famous Déblocage,\nMarque : "+brand+"\nModèle : "+model+"\nRéférence exacte : \nProblème : \n");
+  $("specNote").textContent = "Les spécifications peuvent varier selon la région et la variante. Confirmez toujours le code modèle exact avant de commander une pièce, installer un firmware ou utiliser un outil de service.";
+  $("specNetwork").textContent = "Bandes et fonctions selon variante / opérateur";
+
+  $("countChecks").addEventListener("click", function(){
+    const checks=[...document.querySelectorAll("#checkGrid input")];
+    const done=checks.filter(x=>x.checked).length;
+    $("diagnosticResult").style.display="block";
+    $("diagnosticResult").textContent=done+" contrôle(s) sur "+checks.length+" effectué(s). "+(done===checks.length?"Tous les contrôles de la liste sont cochés.":"Poursuivez les vérifications restantes et notez les résultats.");
+  });
+  $("printReport").addEventListener("click",()=>window.print());
+  $("copyReport").addEventListener("click",async function(){
+    const checks=[...document.querySelectorAll("#checkGrid label")].map(x=>(x.querySelector("input").checked?"[X] ":"[ ] ")+x.textContent.trim()).join("\n");
+    const report="FICHE DIAGNOSTIC — FAMOUS DÉBLOCAGE\nTéléphone : "+brand+" "+model+"\nRéférence exacte : "+$("deviceCode").value+"\nSystème : "+$("systemVersion").value+"\nSymptômes : "+$("symptoms").value+"\nObservations : "+$("observations").value+"\n\nContrôles :\n"+checks;
+    try {await navigator.clipboard.writeText(report);$("copyResult").textContent="Fiche copiée. Vous pouvez la coller dans vos notes."; }
+    catch(e){$("copyResult").textContent="La copie automatique n'est pas disponible sur ce navigateur. Utilisez Imprimer la fiche."; }
+    $("copyResult").style.display="block";
+  });
+});
+</script>
+</body>
+</html>
