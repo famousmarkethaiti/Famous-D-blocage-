@@ -104,3 +104,20 @@
     height: 105px;
   }
 }
+.training-image {
+    width: 100%;
+    max-width: 850px;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 25px;
+    border-radius: 18px;
+    border: 2px solid #d4af37;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 650px) {
+    .training-image {
+        height: 220px;
+    }
+}
